@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './fonts.css'
 import { CONTACT, EMAIL, EXPERIENCE, GITHUB, INTRO, LINKEDIN, NAME, SKILLS, WORK } from '../data.js'
 import Backdrop from './Backdrop.jsx'
+import Chat from './Chat.jsx'
 import { aboutDescription, experienceDescription, href, language, msg, parameters, projectDescription } from './language.js'
 import { caseStudy } from './case-studies.js'
 import './style.css'
@@ -497,6 +498,7 @@ function PrivacyPage() {
       <h1>{msg('Gizlilik politikası')}</h1>
       <div className="subpage-summary">
         <p>{msg('İletişim formu sayfa üzerinde mesaj göndermez. Girdiğiniz bilgiler, kendi e-posta uygulamanızda bir taslak oluşturmak için kullanılır.')}</p>
+        <p>{msg('“Burak’a sor” asistanına yazdığın mesajlar, yanıt üretilmesi için Groq yapay zekâ servisine gönderilir ve sohbet geçmişi yalnızca bu tarayıcı oturumunda tutulur. Bu alana kişisel bilgi yazma.')}</p>
         <p>{msg('Sayfa, 3B sahneyi çalıştırmak ve yazı tiplerini göstermek için Spline ve Google Fonts üzerinden dosyalar yükler. Proje ve sosyal profil bağlantıları ilgili harici siteleri açar.')}</p>
         <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
       </div>
@@ -516,4 +518,4 @@ const [title, Page] = Object.hasOwn(pages, parameters.sayfa) ? pages[parameters.
 document.documentElement.lang = language
 if (project) document.documentElement.classList.add('light-page')
 document.title = (project ? projectDetails[project.name][0] : msg(title)) + ' | ' + NAME
-createRoot(document.getElementById('root')).render(project ? <ProjectPage project={project} /> : <Page />)
+createRoot(document.getElementById('root')).render(<>{project ? <ProjectPage project={project} /> : <Page />}<Chat /></>)
