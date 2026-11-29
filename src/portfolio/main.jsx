@@ -513,6 +513,5 @@ const pages = {
 }
 const [title, Page] = Object.hasOwn(pages, parameters.sayfa) ? pages[parameters.sayfa] : ['Portfolyo', Portfolio]
 document.documentElement.lang = language
-if (project) document.documentElement.classList.add('light-page')
 document.title = (project ? projectDetails[project.name][0] : msg(title)) + ' | ' + NAME
 createRoot(document.getElementById('root')).render(<>{project ? <ProjectPage project={project} /> : <Page />}<Chat /></>)

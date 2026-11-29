@@ -246,13 +246,7 @@ a:hover .rolling > span[aria-hidden], button:hover .rolling > span[aria-hidden] 
 .inventory-table i { height: 1.4em; border: 1px solid #d3e0ea; border-radius: .2em; background: #fff; }
 .project-card:hover .inventory-illustration { transform: perspective(850px) rotateY(-5deg) rotateX(2deg) scale(1.04); }
 
-.light-page { color: #0b0c0d; background: #fff; --line: #d6d6d6; --muted: #51555a; }
-.light-page :focus-visible { outline-color: #252527; }
-.light-page .site-header { background: linear-gradient(#fffe, #fff0); }
-.light-page .brand-symbol { background: #151617; }
-.light-page .site-header nav a[aria-current='page'] { color: #0b0c0d; }
-.light-page .language-switch [data-active='true'] { color: #fff; background: #161719; }
-.light-page .case-study { min-width: 0; }
+.case-study { min-width: 0; }
 .project-page { padding-top: clamp(7rem, 12vw, 11rem); padding-bottom: clamp(3rem, 6vw, 5.5rem); }
 .project-kind { margin-bottom: clamp(.7rem, 1vw, 1.4rem); }
 .project-page h1 { font-size: clamp(3.05rem, 6.54vw, 6.25rem); }
@@ -264,18 +258,12 @@ a:hover .rolling > span[aria-hidden], button:hover .rolling > span[aria-hidden] 
 .case-media { padding-block: clamp(1.35rem, 4vw, 3.75rem); background: var(--card-dark, #171d23); }
 .project-page-art { margin-top: 0; border-radius: .4rem; }
 .case-copy { padding-block: clamp(3rem, 8vw, 7rem); }
-.light-page .button { border-color: #151617; background: #151617; color: #fff; }
-.light-page .button:hover { background: #303335; }
-.light-page .project-card { background: #f0f0f0; }
-.light-page .project-card:hover .project-action { background: #303335; }
 .next-project > h2 { font: 200 clamp(2.15rem, 4.9vw, 4rem)/1.1 'Stack Sans Headline', system-ui, sans-serif; text-transform: none; letter-spacing: -.025em; }
 .next-project .project { max-width: 58rem; margin-bottom: 1.5rem; }
 .privacy-page { padding-bottom: clamp(3rem, 8vw, 7rem); min-height: 72svh; }
 .privacy-page .subpage-summary p + p { margin-top: 1.2rem; }
 
 @media (max-width: 809px) {
-  .light-page .site-header nav.open { background: #ffffffe0; }
-  .light-page .site-header nav > a { color: #0b0c0d; }
   .services .discipline-grid { display: none; }
   .mobile-disciplines { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
   .mobile-disciplines article { padding-block: 1.35rem; border-bottom: 1px solid var(--line); }
@@ -473,7 +461,6 @@ a:hover .rolling > span[aria-hidden], button:hover .rolling > span[aria-hidden] 
 .chat-form button { width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: #c9d0d4; color: #0b0c0d; font-size: 1.15rem; font-weight: 700; }
 .chat-form button:disabled { opacity: .35; cursor: default; }
 .chat-note { margin: 0; padding: 0 1rem .7rem; color: #6f7579; font-size: .72rem; }
-.light-page .chat-toggle { background: #151617; }
 @media (max-width: 809px) {
   .chat-open { inset: auto .75rem .75rem; }
   .chat-open .chat-panel { width: 100%; height: min(36rem, calc(100svh - 6.5rem)); }
