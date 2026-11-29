@@ -1,4 +1,24 @@
 const studies = {
+  'randevu-botu': [
+    ['Kuaför ve berber salonları gün boyu telefon ve mesajla gelen randevu taleplerini elle yönetiyor.', 'Hair salons and barbers handle booking requests by phone and message all day.'],
+    ['Müşteriler salonun WhatsApp numarasına yazıyor; yapay zekâ destekli bot boş saatleri gösterip randevuyu Supabase’e kaydediyor. Salon, hizmetleri ve çalışma saatlerini panelden yönetiyor.', 'Customers message the salon on WhatsApp; an AI-powered bot shows free slots and saves the booking to Supabase. The salon manages services and hours from a dashboard.'],
+    ['Randevu alma, iptal ve takvim takibi salon sahibinin müdahalesine gerek kalmadan otomatik ilerliyor.', 'Booking, cancellation and calendar tracking run automatically without the owner stepping in.'],
+  ],
+  'ai-ops-demos': [
+    ['Dış ticaret ekipleri her gün onlarca fatura, packing list ve e-postayı elle okuyup sisteme giriyor.', 'Trade teams read dozens of invoices, packing lists and emails by hand every day.'],
+    ['PDF’lerden alanlar yapay zekâyla çıkarılıp kurallarla doğrulanıyor; n8n ajanı gelen kutusunu tarayıp her e-postayı sınıflandırıyor ve yanıt taslağı hazırlıyor. Hiçbir e-posta insan onayı olmadan gönderilmiyor.', 'Fields are extracted from PDFs with AI and checked with rules; an n8n agent scans the inbox, classifies each email and drafts a reply. Nothing is sent without human approval.'],
+    ['Sentetik veriyle yapılan testte kusurlu belgelerin tamamı incelemeye düştü, belgelerin yarısından fazlası insan eli değmeden onaylandı.', 'In a synthetic-data test every faulty document was flagged for review and over half were approved without manual work.'],
+  ],
+  'duble-musteri-bulucu': [
+    ['Küçük işletmelere ulaşmak isteyenler potansiyel müşteri listesini elle araştırarak hazırlıyor.', 'People who sell to small businesses build their lead lists by hand.'],
+    ['Uygulama sektör ve konuma göre OpenStreetMap verisinden işletmeleri buluyor, web sitelerinden iletişim bilgilerini otomatik tamamlıyor ve kayıtları SQLite’ta tutuyor.', 'The app finds businesses by sector and location from OpenStreetMap, fills in contact details from their websites and stores records in SQLite.'],
+    ['Saatler süren liste hazırlığı birkaç tıklamalık bir aramaya dönüşüyor ve satış süreci aynı uygulamadan takip ediliyor.', 'Hours of list building become a quick search, and the sales pipeline is tracked in the same app.'],
+  ],
+  'slice-slide': [
+    ['Kısa oturumlarda oynanabilen ama düşündüren bir mobil bulmaca oyunu tasarlamak istedim.', 'I wanted a mobile puzzle game that works in short sessions but still makes you think.'],
+    ['Oyuncu parmağıyla kristalleri hedef oranlara göre kesiyor; her sezon yeni bir mekanik, kodla üretilen müzik ve efektler getiriyor.', 'Players slice crystals into target proportions; each season adds a new mechanic, with music and effects generated in code.'],
+    ['5 sezon, 300 bölüm, günlük meydan okuma ve Game Center sıralamalarıyla Türkçe ve İngilizce oynanabiliyor.', '5 seasons, 300 levels, a daily challenge and Game Center leaderboards, playable in Turkish and English.'],
+  ],
   klipster: [
     ['Uzun bir videodan kısa, dikey klipler hazırlarken video kesme ve altyazı oluşturma ayrı işler haline gelebiliyor.', 'Cutting short vertical clips from a long video and preparing captions can become separate tasks.'],
     ['Klipster, video işleme akışını FastAPI ile birleştiriyor ve Whisper ile altyazı üretiyor.', 'Klipster combines its video workflow with FastAPI and uses Whisper to generate captions.'],

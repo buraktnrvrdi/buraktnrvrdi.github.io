@@ -18,6 +18,18 @@ const english = {
   'Alsancak Yedek Parça mağaza görseli': 'Alsancak Yedek Parça store imagery',
   'Pektaş Yapı banyo koleksiyonu': 'Pektaş Yapı bathroom collection',
   'Lojistik Demo rota haritası': 'Logistics demo route map',
+  'Randevu Botu salon paneli': 'Randevu Botu salon dashboard',
+  'Operasyon Paneli e-posta ve yanıt taslağı': 'Operations panel email and reply draft',
+  'duble Müşteri Bulucu kayıtlı işletmeler': 'duble Lead Finder saved businesses',
+  'Slice & Slide oyun ekranları': 'Slice & Slide game screens',
+  'Yapay zekâ · Video': 'AI · Video',
+  'Yapay zekâ · Otomasyon': 'AI · Automation',
+  'Yapay zekâ · Depo yönetimi': 'AI · Warehouse management',
+  'Otomasyon': 'Automation',
+  'Mobil oyun': 'Mobile game',
+  'Web / Masaüstü / Mobil / Otomasyon': 'Web / Desktop / Mobile / Automation',
+  'Web, masaüstü, mobil ve yapay zekâ otomasyonlarından seçili çalışmalar.': 'Selected work across web, desktop, mobile and AI automation.',
+  'Yapay zekâ destekli botlar ve iş akışlarıyla randevu, e-posta ve evrak gibi tekrar eden işleri otomatikleştiriyorum.': 'I automate repetitive work such as bookings, email and paperwork with AI-powered bots and workflows.',
 
   'Gizlilik politikası': 'Privacy policy',
   'Özet': 'Summary',
@@ -101,6 +113,10 @@ const english = {
 }
 
 const projectDescriptions = {
+  'randevu-botu': 'A WhatsApp bot that <strong>books appointments with AI</strong> for hair salons and barbers, plus a salon dashboard.',
+  'ai-ops-demos': 'A pipeline that reads and validates trade documents with AI, and an <strong>n8n email agent</strong> that triages incoming mail.',
+  'duble-musteri-bulucu': 'A desktop lead finder that discovers businesses from open data and <strong>automatically fills in</strong> their contact details.',
+  'slice-slide': 'An <strong>iOS puzzle game</strong> with 5 seasons and 300 levels where you slice crystals into target proportions.',
   klipster: '<strong>AI-powered</strong> video clipping SaaS that turns long videos into captioned vertical clips. Live at klipster.com.tr.',
   'bilgi-islem-app': '<strong>Desktop</strong> asset management for IT departments, with QR code tracking.',
   btsoftdepo: 'Warehouse management for factories, with barcode support and <strong>AI stock forecasting</strong>.',

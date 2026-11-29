@@ -8,20 +8,37 @@ import { caseStudy } from './case-studies.js'
 import './style.css'
 
 const projectDetails = {
-  klipster: ['Klipster', 'Web', 'Video klipleme'],
+  klipster: ['Klipster', 'Web', 'Yapay zekâ · Video'],
+  'randevu-botu': ['Randevu Botu', 'Otomasyon', 'Yapay zekâ · Otomasyon'],
+  'ai-ops-demos': ['Operasyon Paneli', 'Otomasyon', 'Yapay zekâ · Otomasyon'],
+  'duble-musteri-bulucu': ['duble Müşteri Bulucu', 'Masaüstü', 'Otomasyon'],
+  'slice-slide': ['Slice & Slide', 'Mobil', 'Mobil oyun'],
   'bilgi-islem-app': ['Bilgi İşlem', 'Masaüstü', 'Envanter yönetimi'],
-  btsoftdepo: ['BTSoft Depo', 'Masaüstü', 'Depo yönetimi'],
+  btsoftdepo: ['BTSoft Depo', 'Masaüstü', 'Yapay zekâ · Depo yönetimi'],
   'alsancak-yedek-parca': ['Alsancak Yedek Parça', 'Web', 'E-ticaret'],
   'pektas-yapi': ['Pektaş Yapı', 'Web', 'E-ticaret'],
   'lojistik-demo': ['Lojistik Demo', 'Web', 'Lojistik'],
 }
 
+// Every cover is shown inside the same framed window (or phone) on a tinted backdrop.
 const projectCovers = {
   klipster: 'klipster-landing.jpg',
-  'alsancak-yedek-parca': 'alsancak.jpg',
+  'randevu-botu': 'randevu-chat.jpg',
+  'ai-ops-demos': 'aiops-overview.jpg',
+  'duble-musteri-bulucu': 'duble-search.jpg',
+  'alsancak-yedek-parca': 'alsancak-catalog.jpg',
   'pektas-yapi': 'pektas.jpg',
-  btsoftdepo: 'depo.png',
   'lojistik-demo': 'logistics-road.jpg',
+  'slice-slide': 'slice-home.png',
+}
+const phoneCovers = new Set(['slice-slide'])
+const coverHosts = {
+  klipster: 'klipster.com.tr',
+  'randevu-botu': 'otomasyon-five.vercel.app',
+  'ai-ops-demos': 'localhost:8000',
+  'alsancak-yedek-parca': 'alsancakyedekparça.com.tr',
+  'pektas-yapi': 'pektasyapi.com',
+  'lojistik-demo': 'buraklojistiksite.netlify.app',
 }
 
 const projectGallery = {
@@ -31,6 +48,10 @@ const projectGallery = {
   ],
   'alsancak-yedek-parca': [['alsancak-catalog.jpg', 'Alsancak Yedek Parça mağaza görseli']],
   'pektas-yapi': [['pektas-bathroom.jpg', 'Pektaş Yapı banyo koleksiyonu']],
+  'randevu-botu': [['randevu-list.jpg', 'Randevu Botu salon paneli']],
+  'ai-ops-demos': [['aiops-mail.jpg', 'Operasyon Paneli e-posta ve yanıt taslağı']],
+  'duble-musteri-bulucu': [['duble-saved.jpg', 'duble Müşteri Bulucu kayıtlı işletmeler']],
+  'slice-slide': [['slice-banner.jpg', 'Slice & Slide oyun ekranları']],
   'lojistik-demo': [['logistics-map.jpg', 'Lojistik Demo rota haritası']],
 }
 
@@ -57,8 +78,15 @@ function DesktopIllustration({ project, mode = 'main' }) {
 
 function ProjectCover({ project, className = '' }) {
   const file = projectCovers[project.name]
+  const phone = phoneCovers.has(project.name)
+  const host = coverHosts[project.name] || projectDetails[project.name][0]
   return <div className={`project-art ${className}`} aria-hidden="true">
-    {file ? <img src={assetBase + file} alt="" loading="lazy" /> : <DesktopIllustration project={project} />}
+    <span className={`cover-frame ${phone ? 'cover-phone' : 'cover-window'}`}>
+      {!phone && <span className="cover-bar"><i /><i /><i /><span>{host}</span></span>}
+      <span className="cover-screen">
+        {file ? <img src={assetBase + file} alt="" loading="lazy" /> : <DesktopIllustration project={project} />}
+      </span>
+    </span>
   </div>
 }
 
@@ -89,6 +117,10 @@ function ProjectGallery({ project, after }) {
 }
 
 const projectHeadlines = {
+  'randevu-botu': ['Randevu Botu ile WhatsApp üzerinden otomatik randevu', 'Automated WhatsApp bookings with Randevu Botu'],
+  'ai-ops-demos': ['Evrak ve e-postaları yapay zekâyla işleyen operasyon paneli', 'An operations panel that processes documents and email with AI'],
+  'duble-musteri-bulucu': ['duble ile açık veriden otomatik müşteri listesi', 'Automated lead lists from open data with duble'],
+  'slice-slide': ['Slice & Slide ile kes, kaydır, hedefi tuttur', 'Slice, slide and hit the target with Slice & Slide'],
   klipster: ['Klipster ile uzun videolardan altyazılı dikey klipler', 'Captioned vertical clips from long videos with Klipster'],
   'bilgi-islem-app': ['Bilgi İşlem ekipleri için QR kodlu cihaz takibi', 'QR-based device tracking for IT teams'],
   btsoftdepo: ['BTSoft Depo ile barkodlu stok takibi ve tahmin', 'Barcode inventory tracking and forecasting with BTSoft Depo'],
@@ -164,7 +196,8 @@ function ProjectPage({ project }) {
 const disciplines = [
   { name: 'Web', desc: 'Web uygulamaları ve e-ticaret siteleri geliştiriyorum.', tools: ['JavaScript', 'Node.js', 'Next.js', 'Shopify'] },
   { name: 'Masaüstü', desc: 'Envanter ve depo yönetimi gibi günlük iş süreçleri için masaüstü uygulamaları geliştiriyorum.', tools: ['Electron', 'SQLite', 'Python'] },
-  { name: 'Mobil', desc: 'Mobil Teknolojileri eğitimimde edindiğim birikimle mobil uygulamalar geliştiriyorum.', tools: ['Kotlin', 'Flutter', 'Firebase'] },
+  { name: 'Mobil', desc: 'Mobil Teknolojileri eğitimimde edindiğim birikimle mobil uygulamalar geliştiriyorum.', tools: ['Swift', 'Kotlin', 'Flutter', 'Firebase'] },
+  { name: 'Otomasyon', desc: 'Yapay zekâ destekli botlar ve iş akışlarıyla randevu, e-posta ve evrak gibi tekrar eden işleri otomatikleştiriyorum.', tools: ['n8n', 'Python', 'LLM API', 'WhatsApp API'] },
 ]
 
 const links = [['top', 'Ana Sayfa'], ['projeler', 'Projeler'], ['hakkimda', 'Hakkımda'], ['iletisim', 'İletişim']]
@@ -235,7 +268,7 @@ function Experience() {
 }
 
 function ProjectList({ featured = false }) {
-  const projects = featured ? WORK.projects.slice(0, 4) : WORK.projects
+  const projects = featured ? WORK.projects.slice(0, 6) : WORK.projects
   return <div className="project-track">
     {projects.map(project => <Project key={project.name} project={project} />)}
   </div>
@@ -376,7 +409,7 @@ function WorkPage() {
     <main id="main" className="wrap subpage work-page">
       <p className="label">{msg('Projeler')}</p>
       <h1>{msg('Son projeler')}</h1>
-      <p className="subpage-summary">{msg('Web ve masaüstü uygulamalarından seçili çalışmalar.')}</p>
+      <p className="subpage-summary">{msg('Web, masaüstü, mobil ve yapay zekâ otomasyonlarından seçili çalışmalar.')}</p>
       <ProjectList />
     </main>
     <Footer />
@@ -394,7 +427,7 @@ function AboutPage() {
         <p className="label">{msg('Hakkımda')}</p>
         <h1>Burak Tanrıverdi.<br />{msg('Full-stack geliştirici.')}</h1>
         <p className="subpage-summary">{msg('Web, masaüstü ve mobil uygulamaları uçtan uca geliştiriyorum.')}</p>
-        <ul className="about-meta"><li>{msg('Yazılım geliştirici')}</li><li>{msg('Web / Masaüstü / Mobil')}</li><li>{msg('Tekirdağ, Türkiye')}</li></ul>
+        <ul className="about-meta"><li>{msg('Yazılım geliştirici')}</li><li>{msg('Web / Masaüstü / Mobil / Otomasyon')}</li><li>{msg('Tekirdağ, Türkiye')}</li></ul>
       </section>
       <section className="section about-biography">
         <h2>{msg('Hakkımda')}</h2>
