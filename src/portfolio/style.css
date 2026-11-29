@@ -174,8 +174,7 @@ a:hover .rolling > span[aria-hidden], button:hover .rolling > span[aria-hidden] 
 .about-page-heading, .contact-page-heading { position: relative; display: grid; align-content: start; min-height: max(40rem, 100svh); isolation: isolate; }
 .about-page-heading h1, .contact-page-title { font-size: clamp(2.7rem, 6.6vw, 6rem); }
 .about-page-heading .subpage-summary, .contact-page-heading .subpage-summary { max-width: 32ch; font-size: clamp(1.15rem, 2vw, 1.65rem); margin-top: clamp(2rem, 5vw, 4.5rem); }
-.about-portrait { position: absolute; z-index: -2; inset: 0 0 0 auto; width: min(65%, 58rem); height: 100%; object-fit: cover; object-position: 55% center; }
-.about-page-heading::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #000 32%, transparent 90%), linear-gradient(0deg, #000, transparent 35%); }
+.about-page-heading { min-height: 0; padding-bottom: clamp(2rem, 5vw, 4rem); }
 .about-meta { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; list-style: none; padding: 1.3rem 0; margin: clamp(2rem, 4vw, 4rem) 0 0; border-top: 1px solid var(--line); }
 .about-biography { display: grid; grid-template-columns: 1fr 3fr; gap: 1.5rem; }
 .about-disciplines article { display: grid; grid-template-columns: 1fr 2fr; gap: .75rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
@@ -184,7 +183,7 @@ a:hover .rolling > span[aria-hidden], button:hover .rolling > span[aria-hidden] 
 .contact-page-title { max-width: 8ch; font: 200 clamp(2.7rem, 6.54vw, 6rem)/1.1 'Stack Sans Headline', system-ui, sans-serif; letter-spacing: -.02em; }
 .contact-scene { position: absolute; inset: 4rem 0 auto auto; width: 54%; height: min(49vw, 44rem); }
 .availability { display: flex; align-items: center; gap: 1.25rem; padding: 1.3rem; margin-top: clamp(2rem, 4vw, 3rem); background: #141516; border-radius: .55rem; }
-.availability img { flex: none; width: clamp(3rem, 7vw, 5.5rem); aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.availability-dot { flex: none; width: .75rem; height: .75rem; margin-left: .35rem; border-radius: 50%; background: #7ee0a1; box-shadow: 0 0 0 .35rem #7ee0a126; }
 .contact-form-section { width: min(100%, 50rem); margin-inline: auto; }
 .contact-form-section h1 { margin-bottom: 1.1rem; font-size: clamp(2.45rem, 3.825vw, 3.75rem); }
 .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.35rem; }
@@ -200,7 +199,6 @@ a:hover .rolling > span[aria-hidden], button:hover .rolling > span[aria-hidden] 
   .site-header { padding-inline: 1.5rem; }
   .hero-bottom { gap: 1.75rem; }
   .about-page-heading, .contact-page-heading { min-height: auto; padding-bottom: 2rem; }
-  .about-portrait { width: 100%; opacity: .64; }
   .about-biography, .about-disciplines article, .contact-form { grid-template-columns: 1fr; }
   .about-disciplines article .tags { grid-column: 1; }
   .contact-page-intro { width: 100%; padding-top: 11rem; }

@@ -417,14 +417,11 @@ function WorkPage() {
   </>
 }
 
-const portrait = import.meta.env.BASE_URL + 'burak-portrait.webp'
-
 function AboutPage() {
   return <>
     <Header active="hakkimda" />
     <main id="main" className="wrap">
       <section className="subpage about-page-heading">
-        <img className="about-portrait" src={portrait} alt="Burak Tanrıverdi" />
         <p className="label">{msg('Hakkımda')}</p>
         <h1>Burak Tanrıverdi.<br />{msg('Full-stack geliştirici.')}</h1>
         <p className="subpage-summary">{msg('Web, masaüstü ve mobil uygulamaları uçtan uca geliştiriyorum.')}</p>
@@ -470,7 +467,7 @@ function ContactPage() {
           <p className="label">{msg('İletişim')}</p>
           <p className="contact-page-title">{msg('Birlikte çalışalım.')}</p>
           <p className="subpage-summary">{msg('Aklındaki projeyi ya da iş fırsatını konuşalım.')}</p>
-          <div className="availability"><img src={portrait} alt="" /><p>{msg(CONTACT.sub)}</p></div>
+          <div className="availability"><span className="availability-dot" aria-hidden="true" /><p>{msg(CONTACT.sub)}</p></div>
         </div>
       </section>
       <section className="section contact-form-section">
