@@ -1,4 +1,9 @@
 const studies = {
+  dublestudio: [
+    ['Türkiye’deki işletmelere web ve mobil hizmet sunan bir dijital stüdyonun, işini ilk saniyede anlatan bir vitrine ihtiyacı vardı.', 'A digital studio serving businesses in Türkiye needed a showcase that explains its work in the first second.'],
+    ['Site, 3B metal küp ve hareketli efektlerle “Tek dokunuş. Duble etki.” mesajını öne çıkarıyor; hizmetler, işler, süreç ve ücretsiz demo talebi tek akışta sunuluyor.', 'The site leads with the “One touch. Double impact.” message using a 3D metal cube and motion effects, and presents services, work, process and a free demo request in one flow.'],
+    ['Ziyaretçiler hizmetleri inceleyip doğrudan ücretsiz demo isteyebiliyor; site Netlify üzerinde yayında.', 'Visitors can explore the services and request a free demo directly; the site is live on Netlify.'],
+  ],
   'randevu-botu': [
     ['Kuaför ve berber salonları gün boyu telefon ve mesajla gelen randevu taleplerini elle yönetiyor.', 'Hair salons and barbers handle booking requests by phone and message all day.'],
     ['Müşteriler salonun WhatsApp numarasına yazıyor; yapay zekâ destekli bot boş saatleri gösterip randevuyu Supabase’e kaydediyor. Salon, hizmetleri ve çalışma saatlerini panelden yönetiyor.', 'Customers message the salon on WhatsApp; an AI-powered bot shows free slots and saves the booking to Supabase. The salon manages services and hours from a dashboard.'],

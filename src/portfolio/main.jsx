@@ -14,6 +14,7 @@ const projectDetails = {
   'ai-ops-demos': ['Operasyon Paneli', 'Otomasyon', 'Yapay zekâ · Otomasyon'],
   'duble-musteri-bulucu': ['duble Müşteri Bulucu', 'Masaüstü', 'Otomasyon'],
   'slice-slide': ['Slice & Slide', 'Mobil', 'Mobil oyun'],
+  dublestudio: ['duble', 'Web', 'Dijital stüdyo'],
   'bilgi-islem-app': ['Bilgi İşlem', 'Masaüstü', 'Envanter yönetimi'],
   btsoftdepo: ['BTSoft Depo', 'Masaüstü', 'Yapay zekâ · Depo yönetimi'],
   'alsancak-yedek-parca': ['Alsancak Yedek Parça', 'Web', 'E-ticaret'],
@@ -25,8 +26,8 @@ const projectDetails = {
 const phoneCovers = new Set(['slice-slide'])
 const coverHosts = {
   klipster: 'klipster.com.tr',
+  dublestudio: 'dublestudios.netlify.app',
   'randevu-botu': 'otomasyon-five.vercel.app',
-  'ai-ops-demos': 'localhost:8000',
   'alsancak-yedek-parca': 'alsancakyedekparça.com.tr',
   'pektas-yapi': 'pektasyapi.com',
   'lojistik-demo': 'buraklojistiksite.netlify.app',
@@ -43,6 +44,7 @@ const projectGallery = {
   'ai-ops-demos': [['aiops-mail.jpg', 'Operasyon Paneli e-posta ve yanıt taslağı']],
   'duble-musteri-bulucu': [['duble-saved.jpg', 'duble Müşteri Bulucu kayıtlı işletmeler']],
   'slice-slide': [['slice-banner.jpg', 'Slice & Slide oyun ekranları']],
+  dublestudio: [['dublestudio-home.jpg', 'duble ana sayfası']],
   'lojistik-demo': [['logistics-map.jpg', 'Lojistik Demo rota haritası']],
 }
 
@@ -128,6 +130,7 @@ const projectHeadlines = {
   'ai-ops-demos': ['Evrak ve e-postaları yapay zekâyla işleyen operasyon paneli', 'An operations panel that processes documents and email with AI'],
   'duble-musteri-bulucu': ['duble ile açık veriden otomatik müşteri listesi', 'Automated lead lists from open data with duble'],
   'slice-slide': ['Slice & Slide ile kes, kaydır, hedefi tuttur', 'Slice, slide and hit the target with Slice & Slide'],
+  dublestudio: ['duble için tek dokunuşta duble etki yaratan stüdyo sitesi', 'A studio website for duble with one touch and double the impact'],
   klipster: ['Klipster ile uzun videolardan altyazılı dikey klipler', 'Captioned vertical clips from long videos with Klipster'],
   'bilgi-islem-app': ['Bilgi İşlem ekipleri için QR kodlu cihaz takibi', 'QR-based device tracking for IT teams'],
   btsoftdepo: ['BTSoft Depo ile barkodlu stok takibi ve tahmin', 'Barcode inventory tracking and forecasting with BTSoft Depo'],
@@ -275,7 +278,7 @@ function Experience() {
 }
 
 function ProjectList({ featured = false }) {
-  const projects = featured ? WORK.projects.slice(0, 6) : WORK.projects
+  const projects = featured ? WORK.projects.slice(0, 7) : WORK.projects
   return <div className="project-track">
     {projects.map(project => <Project key={project.name} project={project} />)}
   </div>

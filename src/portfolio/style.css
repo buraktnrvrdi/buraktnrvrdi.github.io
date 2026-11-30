@@ -469,3 +469,4 @@ a:hover .rolling > span[aria-hidden], button:hover .rolling > span[aria-hidden] 
 @media (prefers-reduced-motion: reduce) { .chat-dot, .chat-panel, .chat-typing i { animation: none; } }
 .cover-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0e0f10; transition: transform .7s cubic-bezier(.2,.6,.2,1); }
 .project-card:hover .cover-video, .project-card:focus-visible .cover-video { transform: scale(1.03); }
+[data-project='dublestudio'] { --card-light: #8a4a26; --card-dark: #1c0f08; }

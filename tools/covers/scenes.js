@@ -631,4 +631,58 @@ export const scenes = {
       }
     },
   },
+
+  dublestudio: {
+    background: ['#2a120a', '#050404'],
+    camera: [0, 0.4, 9], target: [0, 0, 0], fov: 34, rim: '#ff6a1f', exposure: 1.05, envIntensity: 1.1,
+    build({ THREE, scene }) {
+      const m = materials(THREE)
+      const chrome = new THREE.MeshPhysicalMaterial({ color: '#a29d99', metalness: 1, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.1 })
+      const halves = [1, -1].map(side => {
+        const half = new THREE.Mesh(new RoundedBoxGeometry(1.25, 2.5, 2.5, 6, 0.16), chrome)
+        const edge = new THREE.Mesh(new RoundedBoxGeometry(1.2, 0.1, 2.45, 3, 0.04), m.glow('#ff5a14', 3))
+        edge.position.y = -1.22
+        half.add(edge)
+        scene.add(half)
+        return { half, side }
+      })
+      const glowMap = canvasTexture(THREE, 256, 256, (g, w) => {
+        const gradient = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2)
+        gradient.addColorStop(0, '#ff5a14ff'); gradient.addColorStop(0.35, '#ff4d0d88'); gradient.addColorStop(1, '#ff4d0d00')
+        g.fillStyle = gradient; g.fillRect(0, 0, w, w)
+      })
+      const halo = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshBasicMaterial({ map: glowMap, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending }))
+      halo.rotation.x = -Math.PI / 2
+      halo.position.y = -1.6
+      scene.add(halo)
+      const light = new THREE.PointLight('#ff5a14', 30, 8, 2)
+      scene.add(light)
+      const dot = new THREE.Mesh(new RoundedBoxGeometry(0.34, 0.34, 0.34, 3, 0.04), m.glow('#ff6a1f', 2.2))
+      scene.add(dot)
+      const rnd = random(9)
+      const dashes = Array.from({ length: 26 }, (_, i) => {
+        const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.25 + rnd() * 0.5, 0.025), new THREE.MeshBasicMaterial({ color: i % 6 === 0 ? '#ff6a1f' : '#ffffff', transparent: true, opacity: 0.25 + rnd() * 0.35 }))
+        dash.position.set((rnd() - 0.5) * 12, (rnd() - 0.5) * 7, -2 - rnd() * 3)
+        scene.add(dash)
+        return { dash, x: dash.position.x, speed: 1 + Math.floor(rnd() * 2) }
+      })
+
+      return p => {
+        const split = smooth(0.3, 0.45, p) * (1 - smooth(0.7, 0.85, p))
+        const spin = TAU * p * 0.5 - 0.6
+        const lift = 0.15 * wave(p, 2)
+        halves.forEach(({ half, side }) => {
+          const offset = side * (0.625 + split * 0.55)
+          half.position.set(Math.cos(spin) * offset, lift + side * split * 0.12, -Math.sin(spin) * offset)
+          half.rotation.set(0.32 + side * split * 0.1, spin, side * split * 0.08)
+        })
+        light.position.set(0, lift - 1.9, 0.6)
+        light.intensity = 25 + 25 * split
+        halo.material.opacity = 0.4 + 0.35 * split
+        dot.position.set(2.6, -1.25 + 0.1 * wave(p, 1, 0.3), 0.6)
+        dot.rotation.set(TAU * p, TAU * p, 0)
+        dashes.forEach(({ dash, x, speed }) => { dash.position.x = frac((x + 6) / 12 - p * speed) * 12 - 6 })
+      }
+    },
+  },
 }

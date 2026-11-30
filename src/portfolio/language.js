@@ -27,6 +27,8 @@ const english = {
   'Yapay zekâ · Depo yönetimi': 'AI · Warehouse management',
   'Otomasyon': 'Automation',
   'Mobil oyun': 'Mobile game',
+  'Dijital stüdyo': 'Digital studio',
+  'duble ana sayfası': 'duble home page',
   'Web / Masaüstü / Mobil / Otomasyon': 'Web / Desktop / Mobile / Automation',
   'Web, masaüstü, mobil ve yapay zekâ otomasyonlarından seçili çalışmalar.': 'Selected work across web, desktop, mobile and AI automation.',
   'Yapay zekâ destekli botlar ve iş akışlarıyla randevu, e-posta ve evrak gibi tekrar eden işleri otomatikleştiriyorum.': 'I automate repetitive work such as bookings, email and paperwork with AI-powered bots and workflows.',
@@ -127,6 +129,7 @@ const english = {
 }
 
 const projectDescriptions = {
+  dublestudio: 'Website for duble, a <strong>digital studio</strong> offering web design, mobile experiences and search visibility for businesses.',
   'randevu-botu': 'A WhatsApp bot that <strong>books appointments with AI</strong> for hair salons and barbers, plus a salon dashboard.',
   'ai-ops-demos': 'A pipeline that reads and validates trade documents with AI, and an <strong>n8n email agent</strong> that triages incoming mail.',
   'duble-musteri-bulucu': 'A desktop lead finder that discovers businesses from open data and <strong>automatically fills in</strong> their contact details.',

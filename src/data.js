@@ -56,6 +56,14 @@ export const WORK = {
       demo: null,
     },
     {
+      name: 'dublestudio',
+      stars: 'live',
+      desc: 'İşletmeler için web tasarım, mobil deneyim ve arama görünürlüğü sunan <strong>dijital stüdyo</strong> duble’nin web sitesi.',
+      tags: ['JavaScript', 'WebGL', 'Netlify', { label: 'live', hot: true }],
+      source: null,
+      demo: 'https://dublestudios.netlify.app/',
+    },
+    {
       name: 'klipster',
       stars: 'live',
       desc: '<strong>AI destekli</strong> video klipleme SaaS’ı — uzun videoları altyazılı dikey kliplere çevirir. klipster.com.tr’de canlı yayında.',
