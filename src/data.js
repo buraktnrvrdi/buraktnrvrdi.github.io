@@ -49,6 +49,7 @@ export const WORK = {
   projects: [
     {
       name: 'slice-slide',
+      title: 'Slice & Slide',
       stars: '1',
       desc: 'Kristalleri doğru oranlara böldüğün, 5 sezon ve 300 bölümlük <strong>iOS bulmaca oyunu</strong>.',
       tags: ['Swift', 'SwiftUI', 'Game Center', { label: 'open source', hot: true }],
@@ -57,6 +58,7 @@ export const WORK = {
     },
     {
       name: 'dublestudio',
+      title: 'duble (dijital stüdyo sitesi)',
       stars: 'live',
       desc: 'İşletmeler için web tasarım, mobil deneyim ve arama görünürlüğü sunan <strong>dijital stüdyo</strong> duble’nin web sitesi.',
       tags: ['JavaScript', 'WebGL', 'Netlify', { label: 'live', hot: true }],
@@ -65,6 +67,7 @@ export const WORK = {
     },
     {
       name: 'klipster',
+      title: 'Klipster',
       stars: 'live',
       desc: '<strong>AI destekli</strong> video klipleme SaaS’ı — uzun videoları altyazılı dikey kliplere çevirir. klipster.com.tr’de canlı yayında.',
       tags: ['Next.js', 'FastAPI', 'Whisper', { label: 'live', hot: true }],
@@ -73,6 +76,7 @@ export const WORK = {
     },
     {
       name: 'randevu-botu',
+      title: 'Randevu Botu',
       stars: 'live',
       desc: 'Kuaför ve berberler için WhatsApp üzerinden <strong>yapay zekâ ile randevu alan bot</strong> ve salon yönetim paneli.',
       tags: ['Next.js', 'Supabase', 'LLM', 'WhatsApp API', { label: 'live', hot: true }],
@@ -81,6 +85,7 @@ export const WORK = {
     },
     {
       name: 'ai-ops-demos',
+      title: 'Operasyon Paneli (ai-ops-demos)',
       stars: '1',
       desc: 'Ticari evrakları yapay zekâyla okuyup doğrulayan işleme hattı ve gelen e-postaları sınıflandıran <strong>n8n e-posta ajanı</strong>.',
       tags: ['Python', 'FastAPI', 'n8n', 'Docker', { label: 'open source', hot: true }],
@@ -89,6 +94,7 @@ export const WORK = {
     },
     {
       name: 'bilgi-islem-app',
+      title: 'Bilgi İşlem',
       stars: '1',
       desc: 'IT departmanları için <strong>masaüstü</strong> envanter yönetimi, QR kod ile takip.',
       tags: ['Electron', 'SQLite', { label: 'open source', hot: true }],
@@ -97,6 +103,7 @@ export const WORK = {
     },
     {
       name: 'btsoftdepo',
+      title: 'BTSoft Depo',
       stars: '1',
       desc: 'Fabrikalar için depo yönetimi, barkod desteği ve <strong>AI stok tahmini</strong>.',
       tags: ['Electron', 'AI', 'Excel', { label: 'open source', hot: true }],
@@ -105,6 +112,7 @@ export const WORK = {
     },
     {
       name: 'alsancak-yedek-parca',
+      title: 'Alsancak Yedek Parça',
       stars: 'live',
       desc: 'Marka/model/yıl bazlı <strong>araç bulma filtresi</strong> eklediğim oto yedek parça e-ticareti.',
       tags: ['Shopify', 'Liquid', 'JavaScript', { label: 'live', hot: true }],
@@ -113,6 +121,7 @@ export const WORK = {
     },
     {
       name: 'duble-musteri-bulucu',
+      title: 'duble Müşteri Bulucu',
       stars: '1',
       desc: 'Açık veri kaynaklarından işletmeleri bulup iletişim bilgilerini <strong>otomatik tamamlayan</strong> masaüstü müşteri bulma uygulaması.',
       tags: ['Electron', 'React', 'SQLite', { label: 'open source', hot: true }],
@@ -121,6 +130,7 @@ export const WORK = {
     },
     {
       name: 'pektas-yapi',
+      title: 'Pektaş Yapı',
       stars: 'live',
       desc: 'Yapı malzemeleri e-ticareti, ürüne göre <strong>anlık maliyet hesaplama</strong> aracı.',
       tags: ['Shopify', 'JavaScript', { label: 'live', hot: true }],
@@ -129,6 +139,7 @@ export const WORK = {
     },
     {
       name: 'lojistik-demo',
+      title: 'Lojistik Demo',
       stars: 'live',
       desc: 'Lojistik firmaları için <strong>demo web sitesi</strong> — dünya küresi üzerinde taşıma rotaları, hava, deniz ve kara yolu hizmetleri.',
       tags: ['Lojistik', { label: 'demo', hot: true }],
