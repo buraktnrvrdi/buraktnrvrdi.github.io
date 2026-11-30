@@ -8,9 +8,23 @@ const suggestions = {
   tr: ['Burak hangi projelerde yapay zekâ kullandı?', 'Otomasyon tarafında neler yaptı?', 'Freelance iş alıyor mu?'],
   en: ['Which projects use AI?', 'What automation work has Burak done?', 'Is Burak available for freelance work?'],
 }
+const DAILY_LIMIT = 10 // questions per browser per day; the API also limits per IP
+const usageKey = 'burak-chat-usage'
 const errors = {
   rate_limited: 'Çok fazla mesaj gönderildi. Birkaç dakika sonra tekrar dene.',
+  daily_limit: 'Bugünlük soru hakkın doldu. Burak’a doğrudan e-postayla ulaşabilirsin:',
   not_configured: 'Asistan şu an kullanılamıyor.',
+}
+
+const today = () => new Date().toISOString().slice(0, 10)
+function loadUsage() {
+  try {
+    const usage = JSON.parse(localStorage.getItem(usageKey))
+    return usage?.day === today() ? usage.count : 0
+  } catch { return 0 }
+}
+function saveUsage(count) {
+  try { localStorage.setItem(usageKey, JSON.stringify({ day: today(), count })) } catch {}
 }
 
 function loadHistory() {
@@ -35,6 +49,8 @@ export default function Chat() {
   const [draft, setDraft] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [used, setUsed] = useState(loadUsage)
+  const remaining = Math.max(0, DAILY_LIMIT - used)
   const input = useRef(null)
   const log = useRef(null)
   const toggle = useRef(null)
@@ -61,6 +77,10 @@ export default function Chat() {
   async function send(text) {
     const question = text.trim().slice(0, 500)
     if (!question || busy) return
+    if (remaining <= 0) {
+      setError(msg(errors.daily_limit) + ` ${EMAIL}`)
+      return
+    }
     const next = [...messages, { role: 'user', content: question }]
     setMessages(next)
     setDraft('')
@@ -76,8 +96,10 @@ export default function Chat() {
       if (!response.ok || !data.reply) throw new Error(data.error || 'failed')
       const reply = data.reply.replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#+\s*/gm, '')
       setMessages([...next, { role: 'assistant', content: reply }])
+      setUsed(count => { saveUsage(count + 1); return count + 1 })
     } catch (failure) {
-      setError(msg(errors[failure.message] || 'Şu an cevap veremiyorum. Burak’a e-postayla ulaşabilirsin:') + (errors[failure.message] ? '' : ` ${EMAIL}`))
+      const known = failure.message === 'rate_limited' || failure.message === 'not_configured'
+      setError(msg(known ? errors[failure.message] : 'Şu an cevap veremiyorum. Burak’a e-postayla ulaşabilirsin:') + (known ? '' : ` ${EMAIL}`))
     } finally {
       setBusy(false)
       input.current?.focus()
@@ -107,10 +129,10 @@ export default function Chat() {
       </div>
       <form className="chat-form" onSubmit={event => { event.preventDefault(); send(draft) }}>
         <label className="sr-only" htmlFor="chat-input">{msg('Sorunu yaz')}</label>
-        <input id="chat-input" ref={input} value={draft} maxLength={500} autoComplete="off" placeholder={msg('Sorunu yaz…')} onChange={event => setDraft(event.target.value)} />
-        <button type="submit" disabled={busy || !draft.trim()} aria-label={msg('Gönder')}>↑</button>
+        <input id="chat-input" ref={input} value={draft} maxLength={500} autoComplete="off" placeholder={msg(remaining ? 'Sorunu yaz…' : 'Bugünlük soru hakkın doldu')} disabled={!remaining} onChange={event => setDraft(event.target.value)} />
+        <button type="submit" disabled={busy || !draft.trim() || !remaining} aria-label={msg('Gönder')}>↑</button>
       </form>
-      <p className="chat-note">{msg('Yanıtlar yapay zekâ tarafından portfolyodaki bilgilerle üretilir; hata içerebilir.')}</p>
+      <p className="chat-note">{msg('Yanıtlar yapay zekâ tarafından portfolyodaki bilgilerle üretilir; hata içerebilir.')} {msg('Kalan soru hakkı')}: {remaining}/{DAILY_LIMIT}</p>
     </section>}
     <button ref={toggle} type="button" className="chat-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
       <span className="chat-dot" aria-hidden="true" />{open ? msg('Kapat') : msg('Burak’a sor')}

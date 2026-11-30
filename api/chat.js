@@ -9,8 +9,8 @@ const GROQ_URL = process.env.GROQ_BASE_URL || 'https://api.groq.com/openai/v1/ch
 const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b'
 const MAX_QUESTION = 500
 const MAX_TURNS = 8
-const RATE_LIMIT = 12 // messages per IP per 10 minutes (best effort; resets on cold start)
-const RATE_WINDOW = 10 * 60 * 1000
+const RATE_LIMIT = 10 // messages per IP per hour (best effort; resets on cold start)
+const RATE_WINDOW = 60 * 60 * 1000
 
 const strip = html => String(html).replace(/<[^>]+>/g, '')
 
