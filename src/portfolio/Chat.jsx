@@ -111,8 +111,8 @@ export default function Chat() {
       <header className="chat-head">
         <span className="brand-symbol" aria-hidden="true" />
         <div>
-          <p id="chat-title">{msg('Burak’a sor')}</p>
-          <p className="chat-sub">{msg('Projeler, deneyim ve beceriler hakkında yapay zekâ asistanı')}</p>
+          <p id="chat-title">{msg('Yapay zekâ asistanı')}</p>
+          <p className="chat-sub">{msg('Burak’ın projeleri, deneyimi ve becerileri hakkında soruları yanıtlar')}</p>
         </div>
         <button type="button" className="chat-close" aria-label={msg('Sohbeti kapat')} onClick={() => { setOpen(false); toggle.current?.focus() }}>×</button>
       </header>
@@ -135,7 +135,11 @@ export default function Chat() {
       <p className="chat-note">{msg('Yanıtlar yapay zekâ tarafından portfolyodaki bilgilerle üretilir; hata içerebilir.')} {msg('Kalan soru hakkı')}: {remaining}/{DAILY_LIMIT}</p>
     </section>}
     <button ref={toggle} type="button" className="chat-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-      <span className="chat-dot" aria-hidden="true" />{open ? msg('Kapat') : msg('Burak’a sor')}
+      <span className="chat-badge" aria-hidden="true"><span className="brand-symbol" /></span>
+      <span className="chat-label">
+        <span className="chat-kicker">{msg('Yapay zekâ asistanı')}<i className="chat-live" /></span>
+        <span className="chat-action">{open ? msg('Sohbeti kapat') : msg('Burak hakkında sor')}</span>
+      </span>
     </button>
   </div>
 }

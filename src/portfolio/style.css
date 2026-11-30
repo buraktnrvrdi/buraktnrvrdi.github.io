@@ -429,9 +429,6 @@ a:hover .rolling > span[aria-hidden], button:hover .rolling > span[aria-hidden] 
 
 /* "Burak'a sor" assistant */
 .chat { position: fixed; right: clamp(1rem, 2.5vw, 2rem); bottom: clamp(1rem, 2.5vw, 2rem); z-index: 60; display: grid; justify-items: end; gap: .75rem; color: #e6eaec; font-size: 1rem; }
-.chat-toggle { display: inline-flex; align-items: center; gap: .6rem; min-height: 46px; padding: .7rem 1.2rem; border: 1px solid #ffffff2b; border-radius: 99px; background: #141516e6; backdrop-filter: blur(12px); color: #e6eaec; font-weight: 600; letter-spacing: .01em; box-shadow: 0 1rem 2.5rem #0008; transition: background .2s, border-color .2s; }
-.chat-toggle:hover { background: #1d1f21; border-color: #ffffff4d; }
-.chat-dot { width: .55rem; height: .55rem; border-radius: 50%; background: #7ee0a1; box-shadow: 0 0 0 0 #7ee0a180; animation: chat-pulse 2.4s infinite; }
 @keyframes chat-pulse { 70% { box-shadow: 0 0 0 .5rem #7ee0a100; } 100% { box-shadow: 0 0 0 0 #7ee0a100; } }
 .chat-panel { display: grid; grid-template-rows: auto 1fr auto auto; width: min(24rem, calc(100vw - 2rem)); height: min(34rem, calc(100svh - 7rem)); overflow: hidden; border: 1px solid #ffffff21; border-radius: .7rem; background: #111213; box-shadow: 0 2rem 4rem #000b; animation: chat-in .25s cubic-bezier(.2,.6,.2,1); }
 @keyframes chat-in { from { opacity: 0; transform: translateY(.75rem) scale(.98); } }
@@ -464,9 +461,22 @@ a:hover .rolling > span[aria-hidden], button:hover .rolling > span[aria-hidden] 
 @media (max-width: 809px) {
   .chat-open { inset: auto .75rem .75rem; }
   .chat-open .chat-panel { width: 100%; height: min(36rem, calc(100svh - 6.5rem)); }
-  .chat-toggle { min-height: 42px; padding: .6rem 1rem; font-size: .9rem; }
 }
-@media (prefers-reduced-motion: reduce) { .chat-dot, .chat-panel, .chat-typing i { animation: none; } }
 .cover-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0e0f10; transition: transform .7s cubic-bezier(.2,.6,.2,1); }
 .project-card:hover .cover-video, .project-card:focus-visible .cover-video { transform: scale(1.03); }
 [data-project='dublestudio'] { --card-light: #8a4a26; --card-dark: #1c0f08; }
+
+/* Assistant launcher: brand mark inside a slowly rotating "AI" ring, plus a two-line label. */
+.chat-toggle { display: inline-flex; align-items: center; gap: .75rem; padding: .4rem 1.25rem .4rem .4rem; border: 1px solid #ffffff24; border-radius: 99px; background: #111213eb; backdrop-filter: blur(14px); color: #e6eaec; text-align: left; box-shadow: 0 1.2rem 2.8rem #000a; transition: background .2s, border-color .2s, transform .25s cubic-bezier(.2,.6,.2,1); }
+.chat-toggle:hover { background: #1a1b1d; border-color: #ffffff47; transform: translateY(-2px); }
+.chat-badge { position: relative; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #0b0c0d; isolation: isolate; }
+.chat-badge::before { content: ''; position: absolute; inset: -2px; z-index: -1; border-radius: 50%; background: conic-gradient(from 0deg, #ffffff00 0deg, #d6dbde 70deg, #8fb2ff 140deg, #ffffff00 220deg, #ffffff00 360deg); animation: chat-ring 3.2s linear infinite; }
+.chat-badge::after { content: ''; position: absolute; inset: 1px; z-index: -1; border-radius: 50%; background: #0b0c0d; }
+.chat-badge .brand-symbol { width: .95rem; height: 1.05rem; background: #e6eaec; }
+@keyframes chat-ring { to { transform: rotate(1turn); } }
+.chat-label { display: grid; gap: .1rem; line-height: 1.15; }
+.chat-kicker { display: inline-flex; align-items: center; gap: .4rem; color: #8b9196; font: 500 .66rem/1 'Fragment Mono', ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
+.chat-live { width: .38rem; height: .38rem; border-radius: 50%; background: #7ee0a1; animation: chat-pulse 2.4s infinite; }
+.chat-action { font-weight: 600; font-size: .98rem; letter-spacing: .005em; }
+@media (max-width: 809px) { .chat-toggle { padding: .35rem 1rem .35rem .35rem; } .chat-badge { width: 2.3rem; height: 2.3rem; } .chat-action { font-size: .92rem; } }
+@media (prefers-reduced-motion: reduce) { .chat-live, .chat-badge::before, .chat-panel, .chat-typing i { animation: none; } }
