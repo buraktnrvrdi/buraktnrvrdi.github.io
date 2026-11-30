@@ -74,7 +74,8 @@ export default function Chat() {
       })
       const data = await response.json().catch(() => ({}))
       if (!response.ok || !data.reply) throw new Error(data.error || 'failed')
-      setMessages([...next, { role: 'assistant', content: data.reply }])
+      const reply = data.reply.replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#+\s*/gm, '')
+      setMessages([...next, { role: 'assistant', content: reply }])
     } catch (failure) {
       setError(msg(errors[failure.message] || 'Şu an cevap veremiyorum. Burak’a e-postayla ulaşabilirsin:') + (errors[failure.message] ? '' : ` ${EMAIL}`))
     } finally {
