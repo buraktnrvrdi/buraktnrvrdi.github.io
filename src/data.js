@@ -48,6 +48,14 @@ export const WORK = {
   heading: ['Things I built and ', 'shipped'],
   projects: [
     {
+      name: 'slice-slide',
+      stars: '1',
+      desc: 'Kristalleri doğru oranlara böldüğün, 5 sezon ve 300 bölümlük <strong>iOS bulmaca oyunu</strong>.',
+      tags: ['Swift', 'SwiftUI', 'Game Center', { label: 'open source', hot: true }],
+      source: 'https://github.com/buraktnrvrdi/SliceSlide',
+      demo: null,
+    },
+    {
       name: 'klipster',
       stars: 'live',
       desc: '<strong>AI destekli</strong> video klipleme SaaS’ı — uzun videoları altyazılı dikey kliplere çevirir. klipster.com.tr’de canlı yayında.',
@@ -110,14 +118,6 @@ export const WORK = {
       tags: ['Shopify', 'JavaScript', { label: 'live', hot: true }],
       source: null,
       demo: 'https://pektasyapi.com/',
-    },
-    {
-      name: 'slice-slide',
-      stars: '1',
-      desc: 'Kristalleri doğru oranlara böldüğün, 5 sezon ve 300 bölümlük <strong>iOS bulmaca oyunu</strong>.',
-      tags: ['Swift', 'SwiftUI', 'Game Center', { label: 'open source', hot: true }],
-      source: 'https://github.com/buraktnrvrdi/SliceSlide',
-      demo: null,
     },
     {
       name: 'lojistik-demo',

@@ -17,10 +17,7 @@ function portfolioPages() {
         for (const route of [{}, ...pages, ...projects]) {
           const path = routePath(route, language)
           if (!path) continue
-          let source = home.source.replace('<html lang="tr">', `<html lang="${language}">`)
-          if (route.proje) {
-            source = source.replace('<html ', '<html class="light-page" ').replace('content="#000000"', 'content="#ffffff"')
-          }
+          const source = home.source.replace('<html lang="tr">', `<html lang="${language}">`)
           this.emitFile({ type: 'asset', fileName: path + 'index.html', source })
         }
       }

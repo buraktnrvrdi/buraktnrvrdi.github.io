@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cover renderer</title>
+  <style>
+    html, body { margin: 0; background: #111; color: #ccc; font: 13px system-ui, sans-serif; }
+    canvas { display: block; max-width: 100vw; max-height: 100vh; width: auto !important; height: auto !important; margin: auto; }
+    #status { position: fixed; left: 8px; bottom: 8px; padding: 4px 8px; background: #000a; }
+  </style>
+</head>
+<body>
+  <!--
+    Renders the animated project covers.
+    Preview:  /tools/covers/?scene=slice-slide
+    Capture:  /tools/covers/?scene=slice-slide&capture=http://localhost:8788
+              (run `node tools/covers/capture-server.mjs <outDir>` first, then tools/covers/encode.sh)
+  -->
+  <p id="status"></p>
+  <script type="module" src="./render.js"></script>
+</body>
+</html>

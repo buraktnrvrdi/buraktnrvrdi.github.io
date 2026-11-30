@@ -467,3 +467,5 @@ a:hover .rolling > span[aria-hidden], button:hover .rolling > span[aria-hidden] 
   .chat-toggle { min-height: 42px; padding: .6rem 1rem; font-size: .9rem; }
 }
 @media (prefers-reduced-motion: reduce) { .chat-dot, .chat-panel, .chat-typing i { animation: none; } }
+.cover-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #0e0f10; transition: transform .7s cubic-bezier(.2,.6,.2,1); }
+.project-card:hover .cover-video, .project-card:focus-visible .cover-video { transform: scale(1.03); }

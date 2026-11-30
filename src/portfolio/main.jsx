@@ -21,17 +21,7 @@ const projectDetails = {
   'lojistik-demo': ['Lojistik Demo', 'Web', 'Lojistik'],
 }
 
-// Every cover is shown inside the same framed window (or phone) on a tinted backdrop.
-const projectCovers = {
-  klipster: 'klipster-landing.jpg',
-  'randevu-botu': 'randevu-chat.jpg',
-  'ai-ops-demos': 'aiops-overview.jpg',
-  'duble-musteri-bulucu': 'duble-search.jpg',
-  'alsancak-yedek-parca': 'alsancak-catalog.jpg',
-  'pektas-yapi': 'pektas.jpg',
-  'lojistik-demo': 'logistics-road.jpg',
-  'slice-slide': 'slice-home.png',
-}
+// Every cover is a looping 3D video inside the same framed window (or phone) on a tinted backdrop.
 const phoneCovers = new Set(['slice-slide'])
 const coverHosts = {
   klipster: 'klipster.com.tr',
@@ -77,16 +67,32 @@ function DesktopIllustration({ project, mode = 'main' }) {
   </div>
 }
 
+const coverBase = import.meta.env.BASE_URL + 'covers/cover-'
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// Looping 3D cover video (rendered by tools/covers). Plays only while on screen.
+function CoverVideo({ name }) {
+  const video = useRef(null)
+  useEffect(() => {
+    const element = video.current
+    if (!element || reducedMotion) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) element.play().catch(() => {})
+      else element.pause()
+    }, { threshold: 0.2 })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+  return <video ref={video} className="cover-video" src={coverBase + name + '.mp4'} poster={coverBase + name + '.jpg'} muted loop playsInline preload="none" disablePictureInPicture />
+}
+
 function ProjectCover({ project, className = '' }) {
-  const file = projectCovers[project.name]
   const phone = phoneCovers.has(project.name)
   const host = coverHosts[project.name] || projectDetails[project.name][0]
   return <div className={`project-art ${className}`} aria-hidden="true">
     <span className={`cover-frame ${phone ? 'cover-phone' : 'cover-window'}`}>
       {!phone && <span className="cover-bar"><i /><i /><i /><span>{host}</span></span>}
-      <span className="cover-screen">
-        {file ? <img src={assetBase + file} alt="" loading="lazy" /> : <DesktopIllustration project={project} />}
-      </span>
+      <span className="cover-screen"><CoverVideo name={project.name} /></span>
     </span>
   </div>
 }
