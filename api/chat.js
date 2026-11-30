@@ -6,7 +6,7 @@ import { caseStudy } from '../src/portfolio/case-studies.js'
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || 'https://buraktnrvrdi.github.io')
   .split(',').map(origin => origin.trim()).filter(Boolean)
 const GROQ_URL = process.env.GROQ_BASE_URL || 'https://api.groq.com/openai/v1/chat/completions'
-const MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile'
+const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b'
 const MAX_QUESTION = 500
 const MAX_TURNS = 8
 const RATE_LIMIT = 12 // messages per IP per 10 minutes (best effort; resets on cold start)
@@ -104,7 +104,9 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         model: MODEL,
         temperature: 0.3,
-        max_tokens: Number(process.env.GROQ_MAX_TOKENS) || 450,
+        // gpt-oss is a reasoning model: its hidden reasoning counts toward max_tokens.
+        max_tokens: Number(process.env.GROQ_MAX_TOKENS) || 1500,
+        ...(MODEL.startsWith('openai/gpt-oss') ? { include_reasoning: false, reasoning_effort: 'low' } : { reasoning_format: 'hidden' }),
         messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages],
       }),
       signal: AbortSignal.timeout(20000),
