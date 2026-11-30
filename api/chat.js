@@ -26,7 +26,7 @@ function knowledge() {
 Konum: Tekirdağ, Türkiye (UTC+3)
 Özet: ${INTRO.lead.join('')} ${strip(INTRO.rest)}
 Alanlar: Web, Masaüstü, Mobil, Yapay zekâ destekli Otomasyon
-Beceriler: ${SKILLS.rows.map(skill => skill.label).join(', ')}, n8n, FastAPI, Next.js, Supabase, Swift
+Beceriler: ${SKILLS.rows.map(skill => skill.label).join(', ')}, Whisper, Claude API, Gemini API, Groq, WhatsApp API
 Durum: ${CONTACT.sub}
 İletişim: ${EMAIL} · GitHub: ${GITHUB} · LinkedIn: ${LINKEDIN}
 

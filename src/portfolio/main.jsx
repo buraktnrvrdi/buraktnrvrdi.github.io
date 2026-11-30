@@ -204,10 +204,10 @@ function ProjectPage({ project }) {
 }
 
 const disciplines = [
-  { name: 'Web', desc: 'Web uygulamaları ve e-ticaret siteleri geliştiriyorum.', tools: ['JavaScript', 'Node.js', 'Next.js', 'Shopify'] },
-  { name: 'Masaüstü', desc: 'Envanter ve depo yönetimi gibi günlük iş süreçleri için masaüstü uygulamaları geliştiriyorum.', tools: ['Electron', 'SQLite', 'Python'] },
-  { name: 'Mobil', desc: 'Mobil Teknolojileri eğitimimde edindiğim birikimle mobil uygulamalar geliştiriyorum.', tools: ['Swift', 'Kotlin', 'Flutter', 'Firebase'] },
-  { name: 'Otomasyon', desc: 'Yapay zekâ destekli botlar ve iş akışlarıyla randevu, e-posta ve evrak gibi tekrar eden işleri otomatikleştiriyorum.', tools: ['n8n', 'Python', 'LLM API', 'WhatsApp API'] },
+  { name: 'Web', desc: 'Web uygulamaları ve e-ticaret siteleri geliştiriyorum.', tools: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'Node.js', 'Tailwind CSS', 'Supabase', 'Shopify', 'Liquid', 'Three.js'] },
+  { name: 'Masaüstü', desc: 'Envanter ve depo yönetimi gibi günlük iş süreçleri için masaüstü uygulamaları geliştiriyorum.', tools: ['Electron', 'React', 'SQLite', 'Python'] },
+  { name: 'Mobil', desc: 'Mobil Teknolojileri eğitimimde edindiğim birikimle mobil uygulamalar geliştiriyorum.', tools: ['Swift', 'SwiftUI', 'React Native', 'Expo', 'Kotlin', 'Flutter', 'Firebase', 'Supabase'] },
+  { name: 'Otomasyon', desc: 'Yapay zekâ destekli botlar ve iş akışlarıyla randevu, e-posta ve evrak gibi tekrar eden işleri otomatikleştiriyorum.', tools: ['n8n', 'Python', 'FastAPI', 'Whisper', 'Claude API', 'Gemini API', 'Groq', 'WhatsApp API', 'Docker'] },
 ]
 
 const links = [['top', 'Ana Sayfa'], ['projeler', 'Projeler'], ['hakkimda', 'Hakkımda'], ['iletisim', 'İletişim']]
