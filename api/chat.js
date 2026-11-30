@@ -110,8 +110,12 @@ export default async function handler(req, res) {
       signal: AbortSignal.timeout(20000),
     })
     if (!upstream.ok) {
-      console.error('groq error', upstream.status, await upstream.text().catch(() => ''))
-      return res.status(502).json({ error: upstream.status === 429 ? 'rate_limited' : 'upstream_error' })
+      const detail = await upstream.text().catch(() => '')
+      console.error('groq error', upstream.status, detail)
+      let code = ''
+      try { code = JSON.parse(detail).error?.code || '' } catch {}
+      // Expose only the status and Groq's error code (e.g. invalid_api_key, model_decommissioned) for debugging.
+      return res.status(502).json({ error: upstream.status === 429 ? 'rate_limited' : 'upstream_error', upstream: upstream.status, code })
     }
     const data = await upstream.json()
     const reply = String(data.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim()
