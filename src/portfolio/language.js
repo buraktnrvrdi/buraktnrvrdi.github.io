@@ -98,7 +98,7 @@ const english = {
   'Birlikte çalışalım.': 'Let’s work together.',
   'İletişime geç': 'Get in touch',
   'Aklındaki projeyi ya da iş fırsatını konuşalım.': 'Let’s talk about your project or job opportunity.',
-  'Yeni fırsatlara açığım — staj sonrası tam zamanlı roller ya da freelance projeler için ulaşabilirsin.': 'I’m open to full-time opportunities after my internship and to freelance projects.',
+  'Yeni fırsatlara açığım — tam zamanlı roller ya da freelance projeler için ulaşabilirsin.': 'I’m open to full-time roles and freelance projects.',
   'Ad soyad': 'Name',
   'Şirket': 'Company',
   'E-posta': 'Email',
@@ -144,7 +144,7 @@ const projectDescriptions = {
 
 const experienceDescriptions = {
   'Zinca Metal': 'IT support specialist responsible for IT processes in a factory environment.',
-  'Çetin Group': 'IT intern working on inventory, support and internal tools.',
+  'Çetin Group': 'IT Department, Intern',
   'Trakya Üniversitesi': 'Graduated in Mobile Technologies.',
 }
 
@@ -155,7 +155,7 @@ export const msg = text => language === 'en' ? english[text] ?? text : text
 export const projectDescription = project => language === 'en' ? projectDescriptions[project.name] : project.desc
 export const experienceDescription = row => language === 'en' ? experienceDescriptions[row.org] : row.desc
 export const aboutDescription = original => language === 'en'
-  ? 'I’m currently an IT intern at <strong>Çetin Group</strong>. I also build desktop, mobile and web projects and share them on <strong>GitHub</strong>.'
+  ? 'I build desktop, mobile and web projects end to end and share them on <strong>GitHub</strong>.'
   : original
 
 export function href(route = {}, locale = language) {

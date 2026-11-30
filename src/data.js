@@ -13,7 +13,7 @@ export const HERO = {
 export const INTRO = {
   lead: ['Yeni ', 'mezun', ' bir yazılım geliştiricisiyim.'],
   rest:
-    'Şu an <strong>Çetin Group</strong> IT departmanında stajyer olarak çalışıyorum, boş vakitlerimde masaüstü, mobil ve web tarafında uçtan uca projeler geliştirip <strong>GitHub</strong>\'da paylaşıyorum.',
+    'Masaüstü, mobil ve web tarafında uçtan uca projeler geliştirip <strong>GitHub</strong>\'da paylaşıyorum.',
 };
 
 export const IDENTITY = [
@@ -36,9 +36,9 @@ export const EXPERIENCE = {
       desc: 'Bilgi İşlem Sorumlusu — fabrika ortamında IT süreçlerinden sorumlu oldum.',
     },
     {
-      time: '2025 - 2026',
+      time: '2026',
       org: 'Çetin Group',
-      desc: 'IT Departmanı, Stajyer — envanter, destek ve iç araçlar üzerine çalışıyorum.',
+      desc: 'IT Departmanı, Stajyer',
     },
     { time: '2026', org: 'Trakya Üniversitesi', desc: 'Mobil Teknolojileri — mezuniyet.' },
   ],
@@ -155,7 +155,7 @@ export const SKILLS = {
 
 export const CONTACT = {
   heading: ["Let's build ", 'something', ' together.'],
-  sub: 'Yeni fırsatlara açığım — staj sonrası tam zamanlı roller ya da freelance projeler için ulaşabilirsin.',
+  sub: 'Yeni fırsatlara açığım — tam zamanlı roller ya da freelance projeler için ulaşabilirsin.',
 };
 
 export const FOOTER = ['(c) 2026 Burak Tanrıverdi, built in the terminal, shipped fast', 'last commit: az önce, main branch'];

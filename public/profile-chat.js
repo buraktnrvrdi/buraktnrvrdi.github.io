@@ -33,15 +33,15 @@ export function answerProfileQuestion(question, history = []) {
   if (has(q, /github/)) return 'Burak, açık kaynak projelerini GitHub’da paylaşıyor: https://github.com/buraktnrvrdi';
   if (has(q, /iletisim|\bmail|eposta|e-posta|posta|ulas|contact/)) return 'Burak’a buraktanriverdicontact@gmail.com adresinden ulaşabilirsin. Diğer bağlantıları masadaki İletişim telefonunda yer alıyor.';
   if (has(q, /telefon|\bnumara|\byasi?\b|kac yas|dogum|maas|ucret|fiyat|ev adres/)) return 'Bu bilgi Burak’ın profilinde paylaşılmıyor. Kendisine buraktanriverdicontact@gmail.com adresinden sorabilirsin.';
-  if (has(q, /cetin/)) return 'Burak, 2025–2026 döneminde Çetin Group IT departmanında staj yapıyor; envanter, destek ve iç araçlar üzerine çalışıyor.';
+  if (has(q, /cetin/)) return 'Burak, 2026 yılında Çetin Group IT departmanında stajyer olarak yer aldı.';
   if (has(q, /zinca/)) return 'Burak, Haziran–Eylül 2025 döneminde Zinca Metal’de Bilgi İşlem Sorumlusu olarak çalıştı ve fabrika ortamındaki IT süreçlerinden sorumlu oldu.';
   if (has(q, /is ariyor|ise alim|musait|freelance|serbest|firsat|tam zamanli|birlikte calis|teklif/)) return 'Burak, tam zamanlı roller ve freelance projeler için yeni fırsatlara açık. Projeni veya iş teklifini buraktanriverdicontact@gmail.com adresine gönderebilirsin.';
-  if (has(q, /deneyim|tecrube|staj|kariyer|nerede calis|calisti|experience/)) return 'Zinca Metal’de Haziran–Eylül 2025 arasında Bilgi İşlem Sorumlusu olarak çalıştı. 2025–2026 döneminde Çetin Group IT departmanında staj yapıyor. Deneyim panosundan ayrıntıları inceleyebilirsin.';
+  if (has(q, /deneyim|tecrube|staj|kariyer|nerede calis|calisti|experience/)) return 'Zinca Metal’de Haziran–Eylül 2025 arasında Bilgi İşlem Sorumlusu olarak çalıştı. 2026 yılında Çetin Group IT departmanında stajyer olarak yer aldı. Deneyim panosundan ayrıntıları inceleyebilirsin.';
   if (has(q, /okul|egitim|universite|mezun|education|ne okudu|hangi bolum/)) return 'Burak, Trakya Üniversitesi Mobil Teknolojileri bölümünden 2026 yılında mezun oldu.';
   if (isTech(q)) return 'Burak’ın araç kutusunda JavaScript, Python, Node.js, Electron, Flutter, Kotlin, SQL ve Firebase var. Web, masaüstü ve mobil uygulamalar geliştiriyor. Belirli bir projenin teknolojilerini de sorabilirsin.';
   if (has(q, /nerede|sehir|konum|nereli|yasiyor|where/)) return 'Burak’ın profilindeki konum Tekirdağ, Türkiye. Saat dilimi UTC+3.';
   if (has(q, /\bproje|project|portfolyo|neler yap|ne yapti|calismalari/)) return 'Altı proje mevcut: Klipster, bilgi-islem-app, btsoftdepo, Alsancak Yedek Parça, Pektaş Yapı ve lojistik demo. Hangisini anlatmamı istersin?';
   if (has(q, /\bkimsin|\bbot\b|yapay zeka|\bai\b|nasil calisiyorsun/)) return 'Ben Burak’ın portfolyosundaki yerel profil rehberiyim. Kayıtlı CV ve proje bilgileriyle yanıt veriyorum; genel amaçlı bir yapay zekâ servisine bağlı değilim.';
-  if (has(q, /burak kim|kendini tanit|hakkinda|kimdir|tanit|ozgecmis|\bcv\b/)) return 'Burak Tanrıverdi, Trakya Üniversitesi Mobil Teknolojileri mezunu bir full-stack ve mobil geliştirici. Web, masaüstü ve mobil projeler üretiyor; Çetin Group IT departmanında staj yapıyor.';
+  if (has(q, /burak kim|kendini tanit|hakkinda|kimdir|tanit|ozgecmis|\bcv\b/)) return 'Burak Tanrıverdi, Trakya Üniversitesi Mobil Teknolojileri mezunu bir full-stack ve mobil geliştirici. Web, masaüstü ve mobil projeler üretiyor.';
   return 'Bu soruya profil bilgilerinden güvenilir bir yanıt çıkaramadım. Sorunu Burak’ın bir projesi, eğitimi, deneyimi veya iletişim bilgileri hakkında biraz daha açık yazabilir misin?';
 }
