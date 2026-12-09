@@ -685,4 +685,75 @@ export const scenes = {
       }
     },
   },
+
+  nemere: {
+    background: ['#1b3b58', '#04080e'],
+    camera: [0, 2.4, 8.6], target: [0, 0, 0], fov: 34, rim: '#7fe0ff', exposure: 1.05,
+    build({ THREE, scene }) {
+      const m = materials(THREE)
+      const ice = new THREE.MeshPhysicalMaterial({ color: '#9fdcff', roughness: 0.12, metalness: 0, transmission: 0.55, thickness: 1.2, ior: 1.31, clearcoat: 1, iridescence: 0.4, flatShading: true })
+      const core = new THREE.Group()
+      core.scale.setScalar(1.4)
+      scene.add(core)
+      const shard = (h, r, x, z, tilt) => {
+        const g = new THREE.OctahedronGeometry(r, 0)
+        g.scale(0.55, h, 0.55)
+        const mesh = new THREE.Mesh(g, ice)
+        mesh.position.set(x, 0, z)
+        mesh.rotation.z = tilt
+        core.add(mesh)
+      }
+      shard(2.0, 0.55, -0.42, 0, 0.12)
+      shard(1.6, 0.5, 0.42, 0.05, -0.12)
+      shard(1.5, 0.45, 0, 0.1, 0.75)
+      const seam = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.6, 0.04), m.glow('#ffb54d', 2.4))
+      seam.position.set(0.5, 0.35, 0.3)
+      seam.rotation.z = -0.6
+      core.add(seam)
+      const coreGlow = new THREE.PointLight('#5fd4ff', 8, 6, 2)
+      scene.add(coreGlow)
+
+      const ringMat = new THREE.MeshBasicMaterial({ color: '#7fd8ff', transparent: true, opacity: 0.22 })
+      const radii = [1.7, 2.5, 3.3]
+      radii.forEach(r => {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.008, 8, 192), ringMat)
+        ring.rotation.x = Math.PI / 2
+        scene.add(ring)
+      })
+      const agents = [['#5fd4ff', 1.7, 0], ['#ff6b81', 2.5, 1 / 3], ['#8fb2ff', 3.3, 2 / 3]].map(([color, r, offset]) => {
+        const node = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.42, 0.42, 3, 0.1), new THREE.MeshPhysicalMaterial({ color: '#0c1a28', metalness: 0.4, roughness: 0.3, clearcoat: 1, emissive: color, emissiveIntensity: 0.35 }))
+        const halo = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.015, 8, 64), m.glow(color, 2))
+        node.add(halo)
+        scene.add(node)
+        const packet = new THREE.Mesh(new THREE.SphereGeometry(0.07, 16, 8), m.glow(color, 3))
+        scene.add(packet)
+        return { node, halo, packet, r, offset, color }
+      })
+      const flakes = sparkles(THREE, 120, [12, 7, 6], '#cdeeff', 31, 0.035)
+      scene.add(flakes)
+
+      return p => {
+        core.rotation.y = TAU * p
+        core.position.y = 0.25 + 0.1 * wave(p, 2)
+        let hit = 0
+        agents.forEach(({ node, halo, packet, r, offset }, i) => {
+          const a = TAU * (p * (i % 2 ? -1 : 1) + offset)
+          node.position.set(Math.cos(a) * r, 0.15 * wave(p, 2, offset), Math.sin(a) * r)
+          node.rotation.set(TAU * p, TAU * p * 2, 0)
+          halo.lookAt(0, 8, 0)
+          // each agent hands its report to the coordinator once per loop
+          const q = frac(p * 2 - offset)
+          const t = smooth(0.1, 0.55, q)
+          packet.visible = q > 0.1 && q < 0.58
+          packet.position.copy(node.position).multiplyScalar(1 - t)
+          packet.position.y += Math.sin(t * Math.PI) * 0.6
+          hit = Math.max(hit, pulse(q, 0.58, 0.08))
+        })
+        coreGlow.intensity = 6 + 18 * hit
+        ice.emissive = ice.emissive || new THREE.Color()
+        ice.emissive.set('#2a8cff').multiplyScalar(0.12 + 0.5 * hit)
+        flakes.userData.update(p)
+      }
+    },
+  },
 }

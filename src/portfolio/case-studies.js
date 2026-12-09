@@ -1,4 +1,9 @@
 const studies = {
+  nemere: [
+    ['Bir kod deposunu tek bir yapay zekâ oturumuyla incelemek; kod, test ve dokümantasyon arasındaki çelişkileri gözden kaçırabiliyor.', 'Reviewing a repository in a single AI session can miss conflicts between code, tests and documentation.'],
+    ['Nemere, kod, test kapsamı ve dokümantasyon uzmanlarını Codex ya da Claude Code ile paralel çalıştırıyor; koordinatör raporları birleştirip çelişkileri kanıtlarıyla işaretliyor. Oturumlar, araç çağrıları ve rapor devri SwiftUI ile çizilen canlı bir haritada izleniyor.', 'Nemere runs code, test-coverage and documentation specialists in parallel through Codex or Claude Code; a coordinator merges their reports and flags conflicts with evidence. Sessions, tool calls and hand-offs are shown on a live map drawn in SwiftUI.'],
+    ['Tek tıkla başlayan inceleme, birleşik bir rapor ve JSON olarak dışa aktarılabilen olay kaydıyla bitiyor; hesap gerektirmeyen bir demo modu da var.', 'A one-click review ends in a merged report and an event log you can export as JSON, with a demo mode that needs no account.'],
+  ],
   dublestudio: [
     ['Türkiye’deki işletmelere web ve mobil hizmet sunan bir dijital stüdyonun, işini ilk saniyede anlatan bir vitrine ihtiyacı vardı.', 'A digital studio serving businesses in Türkiye needed a showcase that explains its work in the first second.'],
     ['Site, 3B metal küp ve hareketli efektlerle “Tek dokunuş. Duble etki.” mesajını öne çıkarıyor; hizmetler, işler, süreç ve ücretsiz demo talebi tek akışta sunuluyor.', 'The site leads with the “One touch. Double impact.” message using a 3D metal cube and motion effects, and presents services, work, process and a free demo request in one flow.'],

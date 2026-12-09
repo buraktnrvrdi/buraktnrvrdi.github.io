@@ -66,6 +66,15 @@ export const WORK = {
       demo: 'https://dublestudios.netlify.app/',
     },
     {
+      name: 'nemere',
+      title: 'Nemere',
+      stars: '1',
+      desc: 'Bir kod deposunu kod, test ve dokümantasyon uzmanı <strong>yapay zekâ ajanlarına</strong> paralel inceleten, sonuçları koordinatörle birleştiren macOS uygulaması.',
+      tags: ['Swift', 'SwiftUI', 'Claude Code', 'Codex CLI', { label: 'open source', hot: true }],
+      source: 'https://github.com/buraktnrvrdi/nemere',
+      demo: null,
+    },
+    {
       name: 'klipster',
       title: 'Klipster',
       stars: 'live',
@@ -86,11 +95,11 @@ export const WORK = {
     {
       name: 'ai-ops-demos',
       title: 'Operasyon Paneli (ai-ops-demos)',
-      stars: '1',
-      desc: 'Ticari evrakları yapay zekâyla okuyup doğrulayan işleme hattı ve gelen e-postaları sınıflandıran <strong>n8n e-posta ajanı</strong>.',
-      tags: ['Python', 'FastAPI', 'n8n', 'Docker', { label: 'open source', hot: true }],
+      stars: 'live',
+      desc: 'PDF evrakları ve gelen e-postaları yapay zekâyla işleyen, <strong>insan onaylı</strong> operasyon sistemi: RAG ile kaynaklı yanıt taslakları, prompt injection savunması, gerçek LLM ölçümü ve maliyet takibi.',
+      tags: ['Python', 'FastAPI', 'n8n', 'RAG', 'Docker', { label: 'live', hot: true }],
       source: 'https://github.com/buraktnrvrdi/ai-ops-demos',
-      demo: null,
+      demo: 'https://ai-ops-demos.onrender.com/',
     },
     {
       name: 'bilgi-islem-app',
@@ -103,7 +112,7 @@ export const WORK = {
     },
     {
       name: 'btsoftdepo',
-      title: 'BTSoft Depo',
+      title: 'Depo Yönetimi',
       stars: '1',
       desc: 'Fabrikalar için depo yönetimi, barkod desteği ve <strong>AI stok tahmini</strong>.',
       tags: ['Electron', 'AI', 'Excel', { label: 'open source', hot: true }],

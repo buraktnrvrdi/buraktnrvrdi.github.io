@@ -15,8 +15,9 @@ const projectDetails = {
   'duble-musteri-bulucu': ['duble Müşteri Bulucu', 'Masaüstü', 'Otomasyon'],
   'slice-slide': ['Slice & Slide', 'Mobil', 'Mobil oyun'],
   dublestudio: ['duble', 'Web', 'Dijital stüdyo'],
+  nemere: ['Nemere', 'Masaüstü', 'Yapay zekâ · Geliştirici aracı'],
   'bilgi-islem-app': ['Bilgi İşlem', 'Masaüstü', 'Envanter yönetimi'],
-  btsoftdepo: ['BTSoft Depo', 'Masaüstü', 'Yapay zekâ · Depo yönetimi'],
+  btsoftdepo: ['Depo Yönetimi', 'Masaüstü', 'Yapay zekâ · Depo yönetimi'],
   'alsancak-yedek-parca': ['Alsancak Yedek Parça', 'Web', 'E-ticaret'],
   'pektas-yapi': ['Pektaş Yapı', 'Web', 'E-ticaret'],
   'lojistik-demo': ['Lojistik Demo', 'Web', 'Lojistik'],
@@ -28,6 +29,7 @@ const coverHosts = {
   klipster: 'klipster.com.tr',
   dublestudio: 'dublestudios.netlify.app',
   'randevu-botu': 'otomasyon-five.vercel.app',
+  'ai-ops-demos': 'ai-ops-demos.onrender.com',
   'alsancak-yedek-parca': 'alsancakyedekparça.com.tr',
   'pektas-yapi': 'pektasyapi.com',
   'lojistik-demo': 'buraklojistiksite.netlify.app',
@@ -45,6 +47,7 @@ const projectGallery = {
   'duble-musteri-bulucu': [['duble-saved.jpg', 'duble Müşteri Bulucu kayıtlı işletmeler']],
   'slice-slide': [['slice-banner.jpg', 'Slice & Slide oyun ekranları']],
   dublestudio: [['dublestudio-home.jpg', 'duble ana sayfası']],
+  nemere: [['nemere-live.jpg', 'Nemere canlı ajan haritası']],
   'lojistik-demo': [['logistics-map.jpg', 'Lojistik Demo rota haritası']],
 }
 
@@ -125,31 +128,39 @@ function ProjectGallery({ project, after }) {
   </div>
 }
 
+// Card headlines: name first, then what the project actually is.
 const projectHeadlines = {
-  'randevu-botu': ['Randevu Botu ile WhatsApp üzerinden otomatik randevu', 'Automated WhatsApp bookings with Randevu Botu'],
-  'ai-ops-demos': ['Evrak ve e-postaları yapay zekâyla işleyen operasyon paneli', 'An operations panel that processes documents and email with AI'],
-  'duble-musteri-bulucu': ['duble ile açık veriden otomatik müşteri listesi', 'Automated lead lists from open data with duble'],
-  'slice-slide': ['Slice & Slide ile kes, kaydır, hedefi tuttur', 'Slice, slide and hit the target with Slice & Slide'],
-  dublestudio: ['duble için tek dokunuşta duble etki yaratan stüdyo sitesi', 'A studio website for duble with one touch and double the impact'],
-  klipster: ['Klipster ile uzun videolardan altyazılı dikey klipler', 'Captioned vertical clips from long videos with Klipster'],
-  'bilgi-islem-app': ['Bilgi İşlem ekipleri için QR kodlu cihaz takibi', 'QR-based device tracking for IT teams'],
-  btsoftdepo: ['BTSoft Depo ile barkodlu stok takibi ve tahmin', 'Barcode inventory tracking and forecasting with BTSoft Depo'],
-  'alsancak-yedek-parca': ['Alsancak Yedek Parça için araç uyumluluğuna göre alışveriş', 'Shopping by vehicle compatibility for Alsancak Yedek Parça'],
-  'pektas-yapi': ['Pektaş Yapı için anlık maliyet hesaplayan e-ticaret', 'E-commerce with instant cost estimates for Pektaş Yapı'],
-  'lojistik-demo': ['Taşıma rotalarını gösteren etkileşimli lojistik sitesi', 'An interactive logistics site with transport routes'],
+  'slice-slide': ['Slice & Slide: kristalleri doğru oranlara böldüğün iOS bulmaca oyunu', 'Slice & Slide: an iOS puzzle game about slicing crystals into exact proportions'],
+  dublestudio: ['duble: işletmelere web ve mobil hizmet sunan dijital stüdyonun sitesi', 'duble: the website of a digital studio building web and mobile for businesses'],
+  nemere: ['Nemere: kodunu birden fazla yapay zekâ ajanına inceleten macOS uygulaması', 'Nemere: a macOS app that has several AI agents review your code'],
+  klipster: ['Klipster: uzun videoları yapay zekâyla altyazılı dikey kliplere çeviren SaaS', 'Klipster: a SaaS that turns long videos into captioned vertical clips with AI'],
+  'randevu-botu': ['Randevu Botu: WhatsApp üzerinden otomatik randevu alan yapay zekâ botu', 'Randevu Botu: an AI bot that books appointments over WhatsApp'],
+  'ai-ops-demos': ['Operasyon Paneli: evrak ve e-postaları yapay zekâyla işleyen, insan onaylı otomasyon', 'Operations Panel: human-approved AI automation for documents and email'],
+  'bilgi-islem-app': ['Bilgi İşlem: IT ekipleri için QR kodlu cihaz ve envanter takip uygulaması', 'Bilgi İşlem: QR-based device and inventory tracking for IT teams'],
+  btsoftdepo: ['Depo Yönetimi: barkodlu stok takibi ve yapay zekâ ile stok tahmini yapan masaüstü uygulaması', 'Warehouse app: barcode stock tracking with AI demand forecasting'],
+  'alsancak-yedek-parca': ['Alsancak Yedek Parça: araca uygun parçayı bulduran oto yedek parça mağazası', 'Alsancak Yedek Parça: an auto parts store that finds parts for your vehicle'],
+  'duble-musteri-bulucu': ['duble Müşteri Bulucu: açık veriden işletme bulup iletişim bilgilerini toplayan masaüstü uygulaması', 'duble Lead Finder: a desktop app that finds businesses from open data and collects contacts'],
+  'pektas-yapi': ['Pektaş Yapı: ürüne göre anlık maliyet hesaplayan yapı malzemesi mağazası', 'Pektaş Yapı: a building materials store with instant cost estimates'],
+  'lojistik-demo': ['Lojistik Demo: taşıma rotalarını 3B dünya üzerinde gösteren lojistik sitesi', 'Logistics Demo: a logistics site that shows routes on a 3D globe'],
 }
 
+// Projects whose card button opens the live demo instead of the case study.
+const demoCards = new Set(['ai-ops-demos'])
+
 function Project({ project }) {
-  const [title, , field] = projectDetails[project.name]
+  const field = projectDetails[project.name][2]
+  const live = demoCards.has(project.name) && project.demo
   return <article className="project" data-project={project.name}>
-    <a className="project-card" href={href({ proje: project.name })}>
+    <div className="project-card">
       <ProjectCover project={project} />
       <span className="project-caption">
         <span className="project-category">{msg(field)}</span>
-        <span className="project-title"><span className="sr-only">{title} </span>{projectHeadlines[project.name][language === 'en' ? 1 : 0]}</span>
-        <span className="project-action button"><RollingText>{msg('Projeyi incele')}</RollingText></span>
+        <a className="project-title project-link" href={href({ proje: project.name })}>{projectHeadlines[project.name][language === 'en' ? 1 : 0]}</a>
+        {live
+          ? <a className="project-action button project-demo" href={project.demo} target="_blank" rel="noreferrer"><RollingText>{msg('Canlı demo')} ↗</RollingText></a>
+          : <span className="project-action button" aria-hidden="true"><RollingText>{msg('Projeyi incele')}</RollingText></span>}
       </span>
-    </a>
+    </div>
   </article>
 }
 
@@ -190,7 +201,7 @@ function ProjectPage({ project }) {
         <h2>{msg(result[0])}</h2>
         <div>
           <p>{result[1]}</p>
-          <a className="button" href={project.demo || project.source}><RollingText>{msg(project.demo ? 'Siteyi aç' : 'Kaynak kodu')}</RollingText></a>
+          <a className="button" href={project.demo || project.source}><RollingText>{msg(project.demo ? (demoCards.has(project.name) ? 'Canlı demo' : 'Siteyi aç') : 'Kaynak kodu')}</RollingText></a>
         </div>
       </section>
       <section className="section wrap next-project">

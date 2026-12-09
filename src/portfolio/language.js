@@ -28,6 +28,9 @@ const english = {
   'Otomasyon': 'Automation',
   'Mobil oyun': 'Mobile game',
   'Dijital stüdyo': 'Digital studio',
+  'Yapay zekâ · Geliştirici aracı': 'AI · Developer tool',
+  'Nemere canlı ajan haritası': 'Nemere live agent map',
+  'Canlı demo': 'Live demo',
   'duble ana sayfası': 'duble home page',
   'Web / Masaüstü / Mobil / Otomasyon': 'Web / Desktop / Mobile / Automation',
   'Web, masaüstü, mobil ve yapay zekâ otomasyonlarından seçili çalışmalar.': 'Selected work across web, desktop, mobile and AI automation.',
@@ -135,9 +138,10 @@ const english = {
 }
 
 const projectDescriptions = {
+  nemere: 'A macOS app that has code, test and documentation <strong>AI agents</strong> review a repository in parallel and merges their findings through a coordinator.',
   dublestudio: 'Website for duble, a <strong>digital studio</strong> offering web design, mobile experiences and search visibility for businesses.',
   'randevu-botu': 'A WhatsApp bot that <strong>books appointments with AI</strong> for hair salons and barbers, plus a salon dashboard.',
-  'ai-ops-demos': 'A pipeline that reads and validates trade documents with AI, and an <strong>n8n email agent</strong> that triages incoming mail.',
+  'ai-ops-demos': 'A <strong>human-approved</strong> operations system that processes PDF documents and incoming email with AI: RAG-sourced reply drafts, prompt-injection defence, real LLM evaluation and cost tracking.',
   'duble-musteri-bulucu': 'A desktop lead finder that discovers businesses from open data and <strong>automatically fills in</strong> their contact details.',
   'slice-slide': 'An <strong>iOS puzzle game</strong> with 5 seasons and 300 levels where you slice crystals into target proportions.',
   klipster: '<strong>AI-powered</strong> video clipping SaaS that turns long videos into captioned vertical clips. Live at klipster.com.tr.',
