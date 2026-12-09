@@ -409,6 +409,13 @@ a:hover .rolling > span[aria-hidden], button:hover .rolling > span[aria-hidden] 
 .cover-frame { position: relative; display: grid; grid-template-rows: auto 1fr; overflow: hidden; background: #0e0f10; border: 1px solid #ffffff26; box-shadow: 0 2.5rem 4rem -1rem #000c, 0 0 0 1px #0006; transition: transform .55s cubic-bezier(.2,.6,.2,1); }
 .cover-window { width: 84%; height: 82%; border-bottom: 0; border-radius: .7rem .7rem 0 0; }
 .cover-phone { width: auto; height: 92%; aspect-ratio: 360 / 782; top: 12%; align-self: end; border: 6px solid #1d1f21; border-radius: 2rem; grid-template-rows: 1fr; }
+/* Older iOS Safari sizes aspect-ratio grid items from their content and does not resolve
+   percentage heights against them, which collapsed the covers on phones. Give the art box
+   an explicit width and size the frames in container units instead. */
+.project-art { width: 100%; min-width: 0; container-type: size; }
+.cover-window { height: 82cqh; }
+.project-page-art .cover-window { height: 86cqh; }
+.cover-phone { height: 92cqh; }
 .cover-bar { display: flex; align-items: center; gap: .4rem; padding: .55rem .8rem; background: #18191b; border-bottom: 1px solid #ffffff14; font-size: clamp(.6rem, .9vw, .78rem); color: #8b9196; letter-spacing: .01em; }
 .cover-bar i { width: .55rem; height: .55rem; border-radius: 50%; background: #3a3d40; flex: none; }
 .cover-bar span { margin-left: auto; margin-right: auto; padding: .15rem .9rem; border-radius: 99px; background: #0e0f10; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60%; }
@@ -428,7 +435,7 @@ a:hover .rolling > span[aria-hidden], button:hover .rolling > span[aria-hidden] 
 [data-project='slice-slide'] { --card-light: #7c6aa8; --card-dark: #1d1729; }
 [data-project='bilgi-islem-app'] { --card-light: #4e6181; --card-dark: #141a26; }
 [data-project='klipster'] { --card-light: #81546c; --card-dark: #241420; }
-@media (max-width: 809px) { .cover-window { width: 90%; height: 84%; } .cover-bar span { display: none; } }
+@media (max-width: 809px) { .cover-window { width: 90%; height: 84cqh; } .cover-bar span { display: none; } }
 
 /* "Burak'a sor" assistant */
 .chat { position: fixed; right: clamp(1rem, 2.5vw, 2rem); bottom: clamp(1rem, 2.5vw, 2rem); z-index: 60; display: grid; justify-items: end; gap: .75rem; color: #e6eaec; font-size: 1rem; }
