@@ -55,6 +55,8 @@ rim.position.set(-6, 3, -4)
 scene.add(key, rim)
 
 const update = def.build({ THREE, scene, camera, renderer })
+// Scenes that load images expose a promise; wait so the first captured frame is complete.
+if (update.ready) await update.ready
 
 function draw(frame) {
   const p = (frame % FRAMES) / FRAMES // loop phase 0..1
