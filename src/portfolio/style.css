@@ -170,6 +170,9 @@ a:hover .rolling > span[aria-hidden], button:hover .rolling > span[aria-hidden] 
 .subpage > .label, .contact-page-intro > .label { margin-bottom: clamp(2.4rem, 5vw, 4.3rem); }
 .subpage-summary { max-width: 60ch; font-size: clamp(1.05rem, 1.5vw, 1.35rem); margin-top: 1.75rem; }
 .work-page { padding-bottom: clamp(2.5rem, 8vw, 6rem); }
+.projects-more { display: flex; flex-direction: column; align-items: center; gap: 1rem; margin-top: clamp(2rem, 4.5vw, 3.5rem); padding-top: clamp(1.6rem, 3.5vw, 2.6rem); border-top: 1px solid #ffffff1f; text-align: center; }
+.projects-more .label { margin: 0; color: var(--muted); }
+.projects-more .button { min-width: min(100%, 17rem); }
 .work-page .project-track { margin-top: clamp(2.4rem, 5vw, 4.5rem); }
 .about-page-heading, .contact-page-heading { position: relative; display: grid; align-content: start; min-height: max(40rem, 100svh); isolation: isolate; }
 .about-page-heading h1, .contact-page-title { font-size: clamp(2.7rem, 6.6vw, 6rem); }

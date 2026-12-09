@@ -288,8 +288,9 @@ function Experience() {
   </li>)}</ol>
 }
 
+const FEATURED = 7
 function ProjectList({ featured = false }) {
-  const projects = featured ? WORK.projects.slice(0, 7) : WORK.projects
+  const projects = featured ? WORK.projects.slice(0, FEATURED) : WORK.projects
   return <div className="project-track">
     {projects.map(project => <Project key={project.name} project={project} />)}
   </div>
@@ -411,6 +412,10 @@ function Portfolio() {
       <section className="wrap section" id="projeler" aria-labelledby="projects-heading">
         <h2 id="projects-heading">{msg('Seçili projeler')}</h2>
         <ProjectList featured />
+        <div className="projects-more">
+          <p className="label">{FEATURED} / {WORK.projects.length} {msg('proje gösteriliyor')}</p>
+          <a className="button" href={pageHref('projeler')}><RollingText>{msg('Tüm projeleri gör')} →</RollingText></a>
+        </div>
       </section>
 
       <section className="wrap section contact" id="iletisim" aria-labelledby="contact-heading">

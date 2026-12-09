@@ -67,6 +67,8 @@ const english = {
   'Menüyü kapat': 'Close menu',
   'Projeyi incele': 'See project',
   'Tüm projeler': 'All projects',
+  'Tüm projeleri gör': 'See all projects',
+  'proje gösteriliyor': 'projects shown',
   'Sonraki proje': 'Next project',
   'Seçili projeler': 'Recent work',
   'Son projeler': 'Recent projects',
