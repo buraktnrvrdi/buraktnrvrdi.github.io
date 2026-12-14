@@ -20,7 +20,7 @@ p { line-height: 1.5; }
 
 .site-header { position: fixed; z-index: 4; inset: 0 0 auto; display: flex; align-items: center; gap: 1.5rem; justify-content: space-between; padding: 1.35rem 1.55rem; background: linear-gradient(#000a, transparent); }
 .brand { display: inline-flex; align-items: center; gap: .6rem; font-size: clamp(1.15rem, 2vw, 1.65rem); font-weight: 650; letter-spacing: -.06em; text-decoration: none; }
-.brand-symbol { display: block; height: 1.35rem; width: 1.25rem; background: #d6dbde; clip-path: polygon(0 25%, 75% 0, 100% 18%, 30% 43%, 65% 38%, 95% 56%, 28% 79%, 57% 76%, 77% 91%, 53% 100%, 26% 85%, 0 67%, 60% 48%, 27% 49%); }
+.brand-symbol { display: block; height: 1.4rem; width: 1rem; background: #d6dbde; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='370 274 514 722'%3E%3Cpolygon points='374,425 564,277 564,475 374,625'/%3E%3Cpolygon points='374,722 485,645 485,780 619,857 750,780 750,652 605,566 720,484 879,578 879,845 623,993 374,850'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='370 274 514 722'%3E%3Cpolygon points='374,425 564,277 564,475 374,625'/%3E%3Cpolygon points='374,722 485,645 485,780 619,857 750,780 750,652 605,566 720,484 879,578 879,845 623,993 374,850'/%3E%3C/svg%3E") center / contain no-repeat; }
 .site-header nav { display: flex; gap: clamp(1rem, 3.8vw, 3.2rem); }
 .site-header nav a, .button, .label, h2:not(.contact h2) { font-size: .875rem; letter-spacing: .12em; text-transform: uppercase; }
 .site-header nav a { text-decoration: none; color: var(--muted); }
@@ -234,7 +234,7 @@ a:hover .rolling > span[aria-hidden], button:hover .rolling > span[aria-hidden] 
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .page-loading { position: fixed; z-index: 6; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; background: #000; font: .75rem 'Fragment Mono', monospace; text-transform: uppercase; letter-spacing: .2em; animation: startup .9s both; }
-.page-loading .brand-symbol { width: 1.8rem; height: 2rem; }
+.page-loading .brand-symbol { width: 1.45rem; height: 2rem; }
 @keyframes startup { 0%, 65% { opacity: 1; } 100% { opacity: 0; } }
 .home-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: clamp(3rem, 7vw, 6rem) 0 0; }
 .home-stats div { display: grid; gap: .65rem; }
@@ -482,7 +482,7 @@ a:hover .rolling > span[aria-hidden], button:hover .rolling > span[aria-hidden] 
 .chat-badge { position: relative; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #0b0c0d; isolation: isolate; }
 .chat-badge::before { content: ''; position: absolute; inset: -2px; z-index: -1; border-radius: 50%; background: conic-gradient(from 0deg, #ffffff00 0deg, #d6dbde 70deg, #8fb2ff 140deg, #ffffff00 220deg, #ffffff00 360deg); animation: chat-ring 3.2s linear infinite; }
 .chat-badge::after { content: ''; position: absolute; inset: 1px; z-index: -1; border-radius: 50%; background: #0b0c0d; }
-.chat-badge .brand-symbol { width: .95rem; height: 1.05rem; background: #e6eaec; }
+.chat-badge .brand-symbol { width: .8rem; height: 1.1rem; background: #e6eaec; }
 @keyframes chat-ring { to { transform: rotate(1turn); } }
 .chat-label { display: grid; gap: .1rem; line-height: 1.15; }
 .chat-kicker { display: inline-flex; align-items: center; gap: .4rem; color: #8b9196; font: 500 .66rem/1 'Fragment Mono', ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
