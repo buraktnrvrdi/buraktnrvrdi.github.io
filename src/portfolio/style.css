@@ -499,3 +499,4 @@ a:hover .rolling > span[aria-hidden], button:hover .rolling > span[aria-hidden] 
 .project-card:has(.project-link:focus-visible) { outline: 2px solid #c9d0d4; outline-offset: 3px; }
 .project-demo { position: relative; z-index: 2; }
 [data-project='nemere'] { --card-light: #3d6f96; --card-dark: #0b1724; }
+[data-project='clickward'] { --card-light: #9a7a12; --card-dark: #211a06; }

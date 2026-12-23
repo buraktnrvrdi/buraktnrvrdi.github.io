@@ -31,6 +31,10 @@ const english = {
   'Yapay zekâ · Geliştirici aracı': 'AI · Developer tool',
   'Nemere canlı ajan haritası': 'Nemere live agent map',
   'Canlı demo': 'Live demo',
+  'Reklam koruması': 'Ad protection',
+  'Proje tanıtımı': 'Project overview',
+  'Clickward genel bakış ekranı': 'Clickward overview screen',
+  'Clickward anahtar kelime raporu': 'Clickward keyword report',
   'duble ana sayfası': 'duble home page',
   'Web / Masaüstü / Mobil / Otomasyon': 'Web / Desktop / Mobile / Automation',
   'Web, masaüstü, mobil ve yapay zekâ otomasyonlarından seçili çalışmalar.': 'Selected work across web, desktop, mobile and AI automation.',
@@ -140,6 +144,7 @@ const english = {
 }
 
 const projectDescriptions = {
+  clickward: 'A tracking system and dashboard that shows <strong>malicious clicks</strong> on Google Ads with the reasons behind each flag, and leaves the decision to block with the business owner.',
   nemere: 'A macOS app that has code, test and documentation <strong>AI agents</strong> review a repository in parallel and merges their findings through a coordinator.',
   dublestudio: 'Website for duble, a <strong>digital studio</strong> offering web design, mobile experiences and search visibility for businesses.',
   'randevu-botu': 'A WhatsApp bot that <strong>books appointments with AI</strong> for hair salons and barbers, plus a salon dashboard.',

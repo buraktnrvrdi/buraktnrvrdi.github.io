@@ -57,6 +57,16 @@ export const WORK = {
       demo: 'https://ai-ops-demos.onrender.com/',
     },
     {
+      name: 'clickward',
+      title: 'Clickward',
+      stars: 'live',
+      desc: 'Google reklamlarına gelen <strong>kötü niyetli tıklamaları</strong> nedenleriyle gösteren, engelleme kararını işletme sahibine bırakan takip sistemi ve yönetim paneli.',
+      tags: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind CSS', 'Google Ads Scripts', { label: 'live', hot: true }],
+      source: 'https://github.com/buraktnrvrdi/clickward',
+      sourceLabel: 'Proje tanıtımı',
+      demo: null,
+    },
+    {
       name: 'dublestudio',
       title: 'duble (dijital stüdyo sitesi)',
       stars: 'live',

@@ -18,7 +18,7 @@ function knowledge() {
   const projects = WORK.projects.map(project => {
     const tags = project.tags.filter(tag => typeof tag === 'string').join(', ')
     const [need, solution, result] = caseStudy(project, 'tr').map(([, text]) => text)
-    const links = [project.demo && `Canlı: ${project.demo}`, project.source && `Kaynak: ${project.source}`].filter(Boolean).join(' · ')
+    const links = [project.demo && `Canlı: ${project.demo}`, project.source && `${project.sourceLabel || 'Kaynak'}: ${project.source}`].filter(Boolean).join(' · ')
     return `- ${project.title || project.name}: ${strip(project.desc)}\n  Teknolojiler: ${tags}\n  İhtiyaç: ${need}\n  Çözüm: ${solution}\n  Sonuç: ${result}\n  ${links}`
   }).join('\n')
   const experience = EXPERIENCE.rows.map(row => `- ${row.time} · ${row.org}: ${row.desc}`).join('\n')

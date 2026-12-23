@@ -108,6 +108,101 @@ const lerp = (a, b, t) => a + (b - a) * t
 
 export const scenes = {
 
+  // Clickward: fake ad clicks bounce off the shield, a real customer passes through its opening.
+  clickward: {
+    seconds: 7,
+    background: ['#ffd23a', '#f0ae00'],
+    camera: [0, 0.15, 9], target: [0, 0, 0], fov: 34, rim: '#fff2c0', exposure: 1, envIntensity: 0.75,
+    build({ THREE, scene }) {
+      scene.background = null
+      const back = new THREE.Mesh(new THREE.PlaneGeometry(26, 16), new THREE.MeshBasicMaterial({ toneMapped: false, map: canvasTexture(THREE, 1024, 640, (g, w, h) => {
+        const gradient = g.createRadialGradient(w / 2, h * 0.45, 0, w / 2, h * 0.5, w * 0.42)
+        gradient.addColorStop(0, '#ffd640'); gradient.addColorStop(1, '#f7bb0c')
+        g.fillStyle = gradient; g.fillRect(0, 0, w, h)
+      }) }))
+      back.position.z = -4
+      scene.add(back)
+
+      // The logo mark is an open stroke; offset both sides of its centre line to get a solid outline.
+      const line = [[80.5, 34], [80.5, 23.5], [50, 14], [19.5, 23.5], [19.5, 48]]
+      const bezier = (a, b, c, d) => { for (let i = 1; i <= 24; i++) { const t = i / 24, u = 1 - t; line.push([0, 1].map(k => u * u * u * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t * t * t * d[k])) } }
+      bezier([19.5, 48], [19.5, 67], [32, 80.5], [50, 87.8])
+      bezier([50, 87.8], [62, 83], [71.5, 75.5], [76.6, 65])
+      const points = line.map(([x, y]) => new THREE.Vector2((x - 49) / 30, (51 - y) / 30))
+      const side = sign => points.map((point, i) => {
+        const before = i ? point.clone().sub(points[i - 1]).normalize() : null
+        const after = i < points.length - 1 ? points[i + 1].clone().sub(point).normalize() : null
+        const n1 = before && new THREE.Vector2(-before.y, before.x), n2 = after && new THREE.Vector2(-after.y, after.x)
+        const n = n1 && n2 ? n1.clone().add(n2).normalize() : n1 || n2
+        return point.clone().addScaledVector(n, sign * (7 / 30) / Math.max(0.5, n.dot(n1 || n2)))
+      })
+      const bevel = { bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.03, bevelSegments: 4 }
+      const markGeometry = new THREE.ExtrudeGeometry(new THREE.Shape([...side(1), ...side(-1).reverse()]), { depth: 0.36, ...bevel })
+      markGeometry.translate(0, 0, -0.18)
+      const mark = new THREE.Mesh(markGeometry, new THREE.MeshPhysicalMaterial({ color: '#141517', roughness: 0.55, metalness: 0.1, clearcoat: 0.25, clearcoatRoughness: 0.4 }))
+      scene.add(mark)
+
+      const rings = [2.05, 2.75, 3.45].map((r, i) => {
+        const ring = new THREE.Mesh(new THREE.RingGeometry(r - 0.012, r + 0.012, 160), new THREE.MeshBasicMaterial({ color: '#8a6500', transparent: true, opacity: 0.5 - i * 0.13, toneMapped: false }))
+        ring.position.z = -0.6
+        scene.add(ring)
+        return ring
+      })
+
+      const cursorShape = new THREE.Shape([[0, 0], [30, -12.5], [17.5, -17.5], [12.5, -30]].map(([x, y]) => new THREE.Vector2((x - 13) / 46, (y + 13) / 46)))
+      const cursorGeometry = new THREE.ExtrudeGeometry(cursorShape, { depth: 0.12, ...bevel, bevelSize: 0.015, bevelThickness: 0.03 })
+      cursorGeometry.translate(0, 0, -0.06)
+      const cursor = (color, scale) => {
+        const mesh = new THREE.Mesh(cursorGeometry, new THREE.MeshPhysicalMaterial({ color, roughness: 0.6, metalness: 0, clearcoat: 0.2, envMapIntensity: 0.4 }))
+        mesh.scale.setScalar(scale)
+        scene.add(mesh)
+        return mesh
+      }
+      const aim = (mesh, angle) => { mesh.rotation.z = angle - Math.PI * 0.75 }
+
+      const foes = [[2.75, 0.02, 1.5], [0.72 * Math.PI, 0.2, 1.35], [3.4, 0.38, 1.45]].map(([angle, start, scale]) => {
+        const arc = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.05, 12, 48, 0.62), new THREE.MeshBasicMaterial({ color: '#d9112b', toneMapped: false }))
+        arc.rotation.z = angle - 0.31
+        scene.add(arc)
+        return { mesh: cursor('#96000f', scale), arc, angle, start }
+      })
+      const guest = cursor('#141517', 1.45)
+      const blocked = pill(THREE, 'Sahte tıklama engellendi', { fill: '#d9112b', height: 0.46 })
+      blocked.position.set(0, -1.85, 0.8)
+      const called = pill(THREE, 'Müşteri aradı', { fill: '#0f7a4f', height: 0.46 })
+      called.position.set(0, -1.85, 0.8)
+      scene.add(blocked, called)
+      const show = (object, amount) => { opacity(object, clamp(amount * 1.6)); object.scale.setScalar(0.8 + 0.2 * pop(amount)) }
+
+      return p => {
+        mark.rotation.y = 0.32 * wave(p)
+        mark.rotation.x = 0.08 * wave(p, 1, 0.25)
+        rings.forEach((ring, i) => ring.scale.setScalar(1 + 0.012 * wave(p, 2, i * 0.2)))
+        let kick = 0
+        foes.forEach(({ mesh, arc, angle, start }) => {
+          const t = frac(p - start) / 0.3
+          const inward = Math.pow(clamp(t / 0.5), 1.6), out = 1 - Math.pow(1 - clamp((t - 0.5) / 0.5), 2)
+          const r = t < 0.5 ? lerp(6.4, 2.45, inward) : lerp(2.45, 4.4, out)
+          const drift = angle + (t < 0.5 ? 0 : out * 0.28)
+          mesh.position.set(Math.cos(drift) * r, Math.sin(drift) * r, 0.25)
+          aim(mesh, angle + Math.PI + (t < 0.5 ? 0 : out * 2.4))
+          opacity(mesh, t >= 1 ? 0 : t < 0.5 ? 1 : 1 - smooth(0.35, 1, out))
+          const hit = t < 0.48 || t > 1.15 ? 0 : smooth(0.48, 0.53, t) * (1 - smooth(0.75, 1.15, t))
+          opacity(arc, hit)
+          kick = Math.max(kick, hit)
+        })
+        mark.scale.setScalar(1 + 0.025 * kick)
+        show(blocked, smooth(0.16, 0.2, p) * (1 - smooth(0.6, 0.66, p)))
+        const g = clamp((p - 0.6) / 0.17), ease = g * g * (3 - 2 * g)
+        guest.position.set(lerp(6.6, 0.12, ease), lerp(-0.9, 0.02, ease), 0.3)
+        aim(guest, lerp(Math.PI - 0.14, Math.PI * 0.75, smooth(0.6, 1, g)))
+        opacity(guest, p < 0.6 ? 0 : 1 - smooth(0.94, 0.99, p))
+        show(called, smooth(0.76, 0.8, p) * (1 - smooth(0.94, 0.99, p)))
+      }
+    },
+  },
+
+
 
   // Operasyon Paneli: an email is read by the AI core, fields are extracted,
   // a reply draft is written and a human approves it.

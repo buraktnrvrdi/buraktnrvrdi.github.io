@@ -9,6 +9,7 @@ import { caseStudy } from './case-studies.js'
 import './style.css'
 
 const projectDetails = {
+  clickward: ['Clickward', 'Web', 'Reklam koruması'],
   klipster: ['Klipster', 'Web', 'Yapay zekâ · Video'],
   'randevu-botu': ['Randevu Botu', 'Otomasyon', 'Yapay zekâ · Otomasyon'],
   'ai-ops-demos': ['Operasyon Paneli', 'Otomasyon', 'Yapay zekâ · Otomasyon'],
@@ -36,6 +37,10 @@ const coverHosts = {
 }
 
 const projectGallery = {
+  clickward: [
+    ['clickward-overview.jpg', 'Clickward genel bakış ekranı'],
+    ['clickward-keywords.jpg', 'Clickward anahtar kelime raporu'],
+  ],
   klipster: [
     ['klipster-upload.jpg', 'Klipster video yükleme ekranı'],
     ['klipster-pricing.jpg', 'Klipster fiyatlandırma ekranı'],
@@ -130,6 +135,7 @@ function ProjectGallery({ project, after }) {
 
 // Card headlines: name first, then what the project actually is.
 const projectHeadlines = {
+  clickward: ['Clickward: reklam bütçesini kötü niyetli tıklamalardan koruyan takip paneli', 'Clickward: a dashboard that protects ad budgets from malicious clicks'],
   'slice-slide': ['Slice & Slide: kristalleri doğru oranlara böldüğün iOS bulmaca oyunu', 'Slice & Slide: an iOS puzzle game about slicing crystals into exact proportions'],
   dublestudio: ['duble: işletmelere web ve mobil hizmet sunan dijital stüdyonun sitesi', 'duble: the website of a digital studio building web and mobile for businesses'],
   nemere: ['Nemere: kodunu birden fazla yapay zekâ ajanına inceleten macOS uygulaması', 'Nemere: a macOS app that has several AI agents review your code'],
@@ -201,7 +207,7 @@ function ProjectPage({ project }) {
         <h2>{msg(result[0])}</h2>
         <div>
           <p>{result[1]}</p>
-          <a className="button" href={project.demo || project.source}><RollingText>{msg(project.demo ? (demoCards.has(project.name) ? 'Canlı demo' : 'Siteyi aç') : 'Kaynak kodu')}</RollingText></a>
+          <a className="button" href={project.demo || project.source}><RollingText>{msg(project.demo ? (demoCards.has(project.name) ? 'Canlı demo' : 'Siteyi aç') : project.sourceLabel || 'Kaynak kodu')}</RollingText></a>
         </div>
       </section>
       <section className="section wrap next-project">
